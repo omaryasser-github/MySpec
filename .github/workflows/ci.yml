@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        working-directory: mcp-server
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run test suite
+        working-directory: mcp-server
+        run: python -m pytest -v
+
+      - name: Build distribution packages
+        run: |
+          pip install build
+          python -m build mcp-server
+
+      - name: Smoke test non-editable wheel install outside repo
+        run: |
+          python -m venv /tmp/smoke_env
+          /tmp/smoke_env/bin/pip install mcp-server/dist/*.whl
+          cd /tmp
+          /tmp/smoke_env/bin/myspec-mcp-server --help
+          /tmp/smoke_env/bin/python -c "from myspec_mcp_server.questions import load_all_questions; assert len(load_all_questions('en')) == 50; assert len(load_all_questions('ar')) == 50; print('Wheel smoke test passed!')"
