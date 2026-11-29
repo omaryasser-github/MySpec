@@ -3,3 +3,8 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+
+# Generated runtime output (keep template prompt tracked)
+output/*
+!output/output_generation_prompt.md
+
