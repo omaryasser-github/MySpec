@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import os
 import re
+from importlib.resources import files
 from pathlib import Path
 from typing import Any, Literal, TypedDict
 
@@ -178,13 +179,13 @@ def get_questions_root() -> Path:
     """Resolve the canonical questions root directory.
 
     Checks MYSPEC_QUESTIONS_PATH environment variable override.
-    Falls back to package-relative path: <package_root>/../../../questions
+    Falls back to package-bundled resources via importlib.resources.
     Always returns a fully resolved absolute Path.
     """
     env_override = os.environ.get("MYSPEC_QUESTIONS_PATH", "").strip()
     if env_override:
         return Path(env_override).expanduser().resolve()
-    return (Path(__file__).resolve().parents[3] / "questions").resolve()
+    return Path(str(files("myspec_mcp_server").joinpath("questions"))).resolve()
 
 
 def _normalize_language(lang: str) -> str:
