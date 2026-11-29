@@ -1,5 +1,8 @@
 # 🎯 MySpec
 
+[![CI](https://github.com/omaryasser-github/MySpec/actions/workflows/ci.yml/badge.svg)](https://github.com/omaryasser-github/MySpec/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **MySpec in your AI to your exact skill level.**
 
 MySpec turns your AI into a personalized technical partner. Using 50 interactive questions, it builds a precise profile of your tech stack and learning style to give you custom 60-minute onboarding plans, gap analyses for new projects, and seamless local context. Stop repeating yourself to your AI.
@@ -53,9 +56,16 @@ Whenever you start a new project, your AI already knows what you know—and exac
 
 See the complete guide in [`docs/how-it-works.md`](docs/how-it-works.md) and the implementation record in [`docs/phases/phase-07-how-it-works.md`](docs/phases/phase-07-how-it-works.md).
 
-### Local MCP Server
+### Local MCP Server & Interactive Interview Tools
 
-Adds a local-only stdio MCP server for reading the MySpec profile and supplying context to an existing AI host. See [`mcp-server/README.md`](mcp-server/README.md) for installation and host configuration, and [`docs/phases/phase-08-local-mcp-server.md`](docs/phases/phase-08-local-mcp-server.md) for the architecture and validation scope.
+Adds a local-only stdio MCP server for conducting the interactive interview and reading the MySpec profile directly inside MCP hosts (Cursor, Claude Desktop, Windsurf). See [`mcp-server/README.md`](mcp-server/README.md) for installation and host configuration.
+
+**Interactive Interview Tools:**
+* `start_interview`: Initializes an interactive 25-turn Master Interview session (in English or Modern Standard Arabic) and delivers Question Pair 0 (Q01, Q02).
+* `advance_interview`: Records answers to the current question pair, performs strict validation against the canonical 50-question bank, and delivers the next pair.
+* `finalize_interview`: Validates all answers, compiles the developer persona, and atomically persists canonical `profile.json` to local disk.
+* `get_gap_analysis`: Compares project technology mentions with local profile evidence.
+* `get_onboarding_plan`: Creates a time-boxed 60-minute learning plan informed by the local profile.
 
 ## ⚡ Quick Start
 
