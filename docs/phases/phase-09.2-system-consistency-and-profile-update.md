@@ -8,7 +8,7 @@ Resolve repository and documentation contradictions regarding dialectal Arabic (
 
 ## 2. Scope & Issues Addressed
 
-* **Issue D (Egyptian Arabic Drift):** Contradiction between `README.md` (claims trilingual support including Egyptian Arabic), `docs/phases/phase-02-Qusetions-Matrix-Arch.md` (explicitly excludes Egyptian Arabic), and `.gitignore` (`*AR-EG`).
+* **Issue D (Egyptian Arabic Drift):** Contradiction between `README.md` (claims trilingual support including Egyptian Arabic), `docs/phases/phase-02-questions-matrix-arch.md` (explicitly excludes Egyptian Arabic), and `.gitignore` (`*AR-EG`).
 * **Issue E (Profile Update Prompt Stub):** `prompts/profile_update.md` currently contains only 20 lines of summary notes. It lacks system persona definitions, evidence extraction guidelines, JSON Patch specifications, concrete few-shot examples, and boundary conditions.
 
 ---

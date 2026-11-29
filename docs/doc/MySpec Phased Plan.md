@@ -54,8 +54,8 @@ Also add license \= "MIT" in pyproject.toml (step 4 touches the same file). On G
 >   `git push origin refactor :refactore     # push new name, delete old`  
 >   `git push origin --delete dev            # only AFTER dev is merged (step 1)`  
 >   `git branch -d merge-dev`  
-> * Rename the file with "Qusetions" in its name (find it with git ls-files \| grep \-i qus):  
->   `git mv path/to/Qusetions.md path/to/Questions.md`  
+> * Rename the file with "Qusetions" in its name:  
+>   `git mv docs/phases/phase-02-Qusetions-Matrix-Arch.md docs/phases/phase-02-questions-matrix-arch.md`  
 >   `# then fix every reference to the old name:`  
 >   `grep -rn "Qusetions" .`  
 > * Do NOT rewrite old commit messages (git rebase plus force push). History rewriting on a public repo is risky and not worth it. From now on, write clear messages like "Fix question bank path lookup". Optional: add a short CONTRIBUTING note on commit style.  
