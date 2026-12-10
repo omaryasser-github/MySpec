@@ -63,6 +63,7 @@ class Question(TypedDict):
     category_name: str
     title: str
     prompt: str
+    guidance: list[str]
     language: str
     target_modules: list[str]
 
@@ -77,6 +78,7 @@ class QuestionModel(BaseModel):
     category_name: str = Field(..., min_length=1)
     title: str = Field(..., min_length=1)
     prompt: str = Field(..., min_length=1)
+    guidance: list[str] = Field(..., min_length=1)
     language: Literal["en", "ar"]
     target_modules: list[str] = Field(..., min_length=1)
 
@@ -88,6 +90,14 @@ class QuestionModel(BaseModel):
             raise ValueError("Field must not be empty or whitespace only")
         return trimmed
 
+    @field_validator("guidance", mode="after")
+    @classmethod
+    def reject_blank_guidance(cls, values: list[str]) -> list[str]:
+        cleaned = [value.strip() for value in values]
+        if not cleaned or any(not value for value in cleaned):
+            raise ValueError("Guidance entries must not be empty or whitespace only")
+        return cleaned
+
     def to_question(self) -> Question:
         return Question(
             id=self.id,
@@ -95,6 +105,7 @@ class QuestionModel(BaseModel):
             category_name=self.category_name,
             title=self.title,
             prompt=self.prompt,
+            guidance=list(self.guidance),
             language=self.language,
             target_modules=list(self.target_modules),
         )
@@ -173,6 +184,9 @@ for _cat_id, _meta in CATEGORIES_METADATA.items():
 _HEADER_PATTERN = re.compile(r"^##\s+Q(\d+):\s*(.+)$")
 _EN_PROMPT_PATTERN = re.compile(r"^\*\*Question:\*\*\s*(.+)$")
 _AR_PROMPT_PATTERN = re.compile(r"^\*\*السؤال:\*\*\s*(.+)$")
+_EN_GUIDANCE_PATTERN = re.compile(r"^-\s+\*\*Context & Guidance:\*\*\s*(.*)$")
+_AR_GUIDANCE_PATTERN = re.compile(r"^-\s+\*\*السياق والإرشاد:\*\*\s*(.*)$")
+_GUIDANCE_ITEM_PATTERN = re.compile(r"^-\s+(.+)$")
 
 
 def get_questions_root() -> Path:
@@ -237,10 +251,12 @@ def parse_question_file(file_path: Path, category_id: int, lang: str = "en") -> 
     current_id: str | None = None
     current_title: str | None = None
     current_prompt: str | None = None
+    current_guidance: list[str] = []
+    guidance_started = False
     current_header_line: int | None = None
 
     def commit_current(line_idx: int):
-        nonlocal current_id, current_title, current_prompt, current_header_line
+        nonlocal current_id, current_title, current_prompt, current_guidance, guidance_started, current_header_line
         if current_id is not None:
             if current_prompt is None:
                 raise QuestionParseError(
@@ -250,6 +266,11 @@ def parse_question_file(file_path: Path, category_id: int, lang: str = "en") -> 
             if not current_title:
                 raise QuestionParseError(
                     f"Empty question title for {current_id} in {resolved_path}:{current_header_line}"
+                )
+            if not guidance_started or not current_guidance:
+                raise QuestionParseError(
+                    f"Malformed question block {current_id} in {resolved_path}:{current_header_line}: "
+                    "missing context and guidance items"
                 )
             if current_id in seen_ids:
                 raise QuestionValidationError(
@@ -263,6 +284,7 @@ def parse_question_file(file_path: Path, category_id: int, lang: str = "en") -> 
                     category_name=category_name,
                     title=current_title,
                     prompt=current_prompt,
+                    guidance=current_guidance,
                     language=norm_lang,  # type: ignore[arg-type]
                     target_modules=list(target_modules),
                 )
@@ -277,6 +299,8 @@ def parse_question_file(file_path: Path, category_id: int, lang: str = "en") -> 
         current_id = None
         current_title = None
         current_prompt = None
+        current_guidance = []
+        guidance_started = False
         current_header_line = None
 
     for line_no, line in enumerate(lines, start=1):
@@ -290,46 +314,66 @@ def parse_question_file(file_path: Path, category_id: int, lang: str = "en") -> 
             current_id = f"Q{q_num:02d}"
             current_title = header_match.group(2).strip()
             current_prompt = None
+            current_guidance = []
+            guidance_started = False
             current_header_line = line_no
             continue
 
-        # Check for prompt
-        if norm_lang == "ar":
-            ar_match = _AR_PROMPT_PATTERN.match(stripped)
-            if ar_match:
-                if current_id is None:
-                    raise QuestionParseError(
-                        f"Unexpected question prompt without heading in {resolved_path}:{line_no}"
-                    )
-                if current_prompt is not None:
-                    raise QuestionParseError(
-                        f"Duplicate question prompt for {current_id} in {resolved_path}:{line_no}"
-                    )
-                prompt_text = ar_match.group(1).strip()
-                if not prompt_text:
-                    raise QuestionParseError(
-                        f"Empty question prompt for {current_id} in {resolved_path}:{line_no}"
-                    )
-                current_prompt = prompt_text
+        # Check for a prompt in the active language.
+        prompt_pattern = _AR_PROMPT_PATTERN if norm_lang == "ar" else _EN_PROMPT_PATTERN
+        prompt_match = prompt_pattern.match(stripped)
+        if prompt_match:
+            if current_id is None:
+                raise QuestionParseError(
+                    f"Unexpected question prompt without heading in {resolved_path}:{line_no}"
+                )
+            if current_prompt is not None:
+                raise QuestionParseError(
+                    f"Duplicate question prompt for {current_id} in {resolved_path}:{line_no}"
+                )
+            prompt_text = prompt_match.group(1).strip()
+            if not prompt_text:
+                raise QuestionParseError(
+                    f"Empty question prompt for {current_id} in {resolved_path}:{line_no}"
+                )
+            current_prompt = prompt_text
+            continue
+
+        guidance_pattern = _AR_GUIDANCE_PATTERN if norm_lang == "ar" else _EN_GUIDANCE_PATTERN
+        guidance_match = guidance_pattern.match(stripped)
+        if guidance_match:
+            if current_id is None:
+                raise QuestionParseError(
+                    f"Unexpected guidance section without heading in {resolved_path}:{line_no}"
+                )
+            if current_prompt is None:
+                raise QuestionParseError(
+                    f"Guidance for {current_id} appears before its question prompt in {resolved_path}:{line_no}"
+                )
+            if guidance_started:
+                raise QuestionParseError(
+                    f"Duplicate guidance section for {current_id} in {resolved_path}:{line_no}"
+                )
+            guidance_started = True
+            inline_guidance = guidance_match.group(1).strip()
+            if inline_guidance:
+                current_guidance.append(inline_guidance)
+            continue
+
+        if guidance_started:
+            if not stripped:
                 continue
-        else:
-            en_match = _EN_PROMPT_PATTERN.match(stripped)
-            if en_match:
-                if current_id is None:
-                    raise QuestionParseError(
-                        f"Unexpected question prompt without heading in {resolved_path}:{line_no}"
-                    )
-                if current_prompt is not None:
-                    raise QuestionParseError(
-                        f"Duplicate question prompt for {current_id} in {resolved_path}:{line_no}"
-                    )
-                prompt_text = en_match.group(1).strip()
-                if not prompt_text:
-                    raise QuestionParseError(
-                        f"Empty question prompt for {current_id} in {resolved_path}:{line_no}"
-                    )
-                current_prompt = prompt_text
-                continue
+            item_match = _GUIDANCE_ITEM_PATTERN.match(stripped)
+            if not item_match:
+                raise QuestionParseError(
+                    f"Malformed guidance item for {current_id} in {resolved_path}:{line_no}"
+                )
+            item = item_match.group(1).strip()
+            if not item:
+                raise QuestionParseError(
+                    f"Empty guidance item for {current_id} in {resolved_path}:{line_no}"
+                )
+            current_guidance.append(item)
 
     # Commit the last block
     commit_current(len(lines) + 1)

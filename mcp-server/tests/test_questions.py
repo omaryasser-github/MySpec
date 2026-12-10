@@ -46,7 +46,10 @@ def _populate_valid_bank(root: Path, lang: str = "en") -> None:
             prompt_body = f"Prompt for {q_id}?" if lang == "en" else f"سؤال {q_id}؟"
             lines.append(f"## {q_id}: {title}")
             lines.append(f"{prompt_label} {prompt_body}")
-            lines.append("- **Context & Guidance:** guidance notes here\n")
+            guidance_label = "**Context & Guidance:**" if lang == "en" else "**السياق والإرشاد:**"
+            guidance_item = "Guidance note" if lang == "en" else "إرشاد"
+            lines.append(f"- {guidance_label}")
+            lines.append(f"  - {guidance_item} for {q_id}\n")
 
         file_path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -69,6 +72,7 @@ class QuestionBankHappyPathTests(unittest.TestCase):
             self.assertEqual(q["id"], q_id)
             self.assertTrue(len(q["title"]) > 0)
             self.assertTrue(len(q["prompt"]) > 0)
+            self.assertTrue(q["guidance"])
             self.assertEqual(q["language"], "en")
             self.assertTrue(len(q["target_modules"]) > 0)
 
@@ -83,6 +87,7 @@ class QuestionBankHappyPathTests(unittest.TestCase):
             self.assertEqual(q["id"], q_id)
             self.assertTrue(len(q["title"]) > 0)
             self.assertTrue(len(q["prompt"]) > 0)
+            self.assertTrue(q["guidance"])
             self.assertEqual(q["language"], "ar")
             self.assertTrue(len(q["target_modules"]) > 0)
 
@@ -133,6 +138,23 @@ class QuestionBankHappyPathTests(unittest.TestCase):
             get_question_pair(-1)
         with self.assertRaises(IndexError):
             get_question_pair(25)
+
+    def test_guidance_is_preserved_for_both_languages(self) -> None:
+        english = load_all_questions("en")["Q01"]
+        arabic = load_all_questions("ar")["Q01"]
+
+        self.assertEqual(
+            english["guidance"],
+            [
+                "Job title and actual day-to-day work",
+                "Specific responsibilities and deliverables",
+                "Primary focus areas",
+            ],
+        )
+        self.assertEqual(
+            arabic["guidance"],
+            ["المسمى الوظيفي والعمل الفعلي اليومي", "المسؤوليات والمخرجات المحددة", "مجالات التركيز الرئيسية"],
+        )
 
     def test_canonical_constants_and_mapping_exports(self) -> None:
         self.assertEqual(len(CANONICAL_QUESTION_IDS), 50)
@@ -283,11 +305,29 @@ class QuestionBankFailureAndValidationTests(unittest.TestCase):
         with self.assertRaises(QuestionBankError):
             parse_question_file(cat_file, 1, "en")
 
+    def test_missing_guidance_items_raise_parse_error(self) -> None:
+        cat_file = self.root / "EN" / "01-identity-work.md"
+        content = cat_file.read_text(encoding="utf-8")
+        content = content.replace("- **Context & Guidance:**\n  - Guidance note for Q01\n", "- **Context & Guidance:**\n", 1)
+        cat_file.write_text(content, encoding="utf-8")
+        with self.assertRaises(QuestionParseError) as ctx:
+            parse_question_file(cat_file, 1, "en")
+        self.assertIn("missing context and guidance items", str(ctx.exception))
+
+    def test_malformed_guidance_item_raises_parse_error(self) -> None:
+        cat_file = self.root / "EN" / "01-identity-work.md"
+        content = cat_file.read_text(encoding="utf-8")
+        content = content.replace("  - Guidance note for Q01", "  malformed guidance", 1)
+        cat_file.write_text(content, encoding="utf-8")
+        with self.assertRaises(QuestionParseError) as ctx:
+            parse_question_file(cat_file, 1, "en")
+        self.assertIn("Malformed guidance item", str(ctx.exception))
+
     def test_duplicate_question_id_in_file_raises_validation_error(self) -> None:
         cat_file = self.root / "EN" / "01-identity-work.md"
         cat_file.write_text(
-            "## Q01: First Title\n**Question:** First prompt\n"
-            "## Q01: Duplicate Title\n**Question:** Duplicate prompt\n",
+            "## Q01: First Title\n**Question:** First prompt\n- **Context & Guidance:**\n  - First guidance\n"
+            "## Q01: Duplicate Title\n**Question:** Duplicate prompt\n- **Context & Guidance:**\n  - Duplicate guidance\n",
             encoding="utf-8",
         )
         with self.assertRaises(QuestionValidationError) as ctx:
@@ -299,8 +339,8 @@ class QuestionBankFailureAndValidationTests(unittest.TestCase):
         # Category 1 expects Q01-Q10; give it Q15 instead of Q10
         lines = []
         for i in range(1, 10):
-            lines.append(f"## Q{i:02d}: Title {i}\n**Question:** Prompt {i}?\n")
-        lines.append("## Q15: Out of range\n**Question:** Unexpected prompt?\n")
+            lines.append(f"## Q{i:02d}: Title {i}\n**Question:** Prompt {i}?\n- **Context & Guidance:**\n  - Guidance\n")
+        lines.append("## Q15: Out of range\n**Question:** Unexpected prompt?\n- **Context & Guidance:**\n  - Guidance\n")
         cat_file.write_text("\n".join(lines), encoding="utf-8")
 
         with self.assertRaises(QuestionValidationError) as ctx:
@@ -312,7 +352,7 @@ class QuestionBankFailureAndValidationTests(unittest.TestCase):
         cat1_file = self.root / "EN" / "01-identity-work.md"
         lines = []
         for i in range(1, 10):
-            lines.append(f"## Q{i:02d}: Title {i}\n**Question:** Prompt {i}?\n")
+            lines.append(f"## Q{i:02d}: Title {i}\n**Question:** Prompt {i}?\n- **Context & Guidance:**\n  - Guidance\n")
         # Missing Q10
         cat1_file.write_text("\n".join(lines), encoding="utf-8")
 
