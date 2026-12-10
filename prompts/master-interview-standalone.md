@@ -1,6 +1,8 @@
+Generated from the question bank. Do not edit by hand.
+
 # MySpec Profiler — Standalone Master Interview Prompt (Web LLM Distribution)
 
-> **Web Chat / Zero-MCP Distribution Notice:**  
+> **Web Chat / Zero-MCP Distribution Notice:**
 > This file is the self-contained, monolithic distribution of the MySpec Master Interview. It contains the complete embedded <QUESTIONS_BANK> (Q01–Q50) for direct copy-paste execution into web LLM interfaces (ChatGPT, Claude Web, Gemini Web) without requiring local filesystem access or an MCP server.
 >
 > If you are using an AI IDE or desktop host connected to the MySpec Local MCP Server (Cursor, Claude Desktop), use prompts/master-interview.md and the MCP tools (start_interview, advance_interview, finalize_interview) instead.
@@ -125,7 +127,7 @@ These examples illustrate behavior. Adapt the wording to the selected target lan
 
 ## Question-bank integration
 
-The canonical 50-question bank is embedded directly below under `<QUESTIONS_BANK>`. Each question possesses an immutable ID (`Q01` through `Q50`), an exact formulated question in both English and Modern Standard Arabic (MSA), and evaluation rubrics. Present the exact question text for the user's selected language. This allows this prompt to execute as a completely self-contained instruction set in any web chat interface without local disk access.
+The canonical 50-question bank is generated below under `<QUESTIONS_BANK>` from the packaged bilingual Markdown data. It includes each immutable ID (`Q01` through `Q50`), the English and Modern Standard Arabic (MSA) title and question, and the context and guidance bullets authored with that question. Present the exact question and its guidance in the user's selected language. This allows this prompt to execute as a self-contained instruction set in a web chat interface without local disk access.
 
 Modular source files for repository maintenance:
 - English: `questions/EN/01-identity-work.md` through `questions/EN/07-personal-context.md`
@@ -142,221 +144,619 @@ Map the seven interview categories to the output profile as follows:
 7. **Personal context** → `work_context`, `communication_prefs`, `limitations`
 
 <QUESTIONS_BANK>
+### Category 1: Identity & Work / الهوية والعمل (Q01–Q10)
 
-### Category 1: Identity and Work (Q01–Q10)
-- **Q01** | Current Role & Responsibilities
-  - EN: What is your current role or job title, and what are your core day-to-day responsibilities and primary deliverables?
-  - AR: ما هو مسماك الوظيفي الحالي، وما هي مسؤولياتك ومخرجاتك الأساسية في عملك اليومي الفعلي؟
-  - Rubric: Day-to-day tasks vs title; primary focus areas and deliverables.
-- **Q02** | Industry & Market Context
-  - EN: What industry vertical and market segment do you operate in, and what does your typical customer or client profile look like?
-  - AR: ما هو القطاع الصناعي ومجال السوق الذي تعمل فيه، وما هي طبيعة عملائك أو المستخدمين المستهدفين؟
-  - Rubric: Domain (e.g. Fintech, SaaS, HealthTech); customer/client profile.
-- **Q03** | Experience Level
-  - EN: How many years have you been in your current field, and what has your career progression looked like?
-  - AR: كم عدد سنوات خبرتك في مجالك الحالي، وكيف كان مسار تطورك المهني وخلفيتك السابقة؟
-  - Rubric: Hands-on years, seniority trajectory, relevant background.
-- **Q04** | Team Structure
-  - EN: What is your team size and structure, and what is your specific role and reporting relationship within the team?
-  - AR: ما هو حجم فريقك وهيكله الإداري، وما هو موقعك ودورك المحدد ضمن خطوط التبعية والمسؤولية؟
-  - Rubric: Team size, IC vs lead role, reporting lines.
-- **Q05** | Current Projects
-  - EN: What primary project or key technical initiative are you currently working on, including its scope, milestones, and upcoming deadlines?
-  - AR: ما هو المشروع التقني الأساسي أو المبادرة الرئيسية التي تعمل عليها حاليًا، وما هو نطاقها وأبرز مواعيدها النهائية؟
-  - Rubric: Scope, delivery milestones, technical impact.
-- **Q06** | Work Schedule & Rhythm
-  - EN: What does your typical daily work schedule look like, including your peak productivity hours, timezone, and work location?
-  - AR: كيف يبدو جدول عملك وإيقاعك اليومي المعتاد، وما هي ساعات ذروة إنتاجيتك ومنطقتك الزمنية وموقع عملك؟
-  - Rubric: Schedule, peak focus windows, timezone, work location.
-- **Q07** | Budget & Resource Context
-  - EN: What resource, budget, or financial constraints govern your work, and how are technical investments or subscriptions allocated?
-  - AR: ما هي الموارد المالية أو قيود الميزانية التي تحكم عملك، وكيف يتم تخصيص الموارد للاشتراكات والخدمات التقنية؟
-  - Rubric: Financial/infrastructure constraints, tooling/cloud allocation.
-- **Q08** | Previous Roles & Transferable Experience
-  - EN: What previous roles or technical domains have you worked in, and what transferable skills or mental models did you bring with you?
-  - AR: ما هي الأدوار الوظيفية السابقة التي شغلتها، وما هي المهارات القابلة للنقل التي اكتسبتها منها إلى مجالك الحالي؟
-  - Rubric: Prior roles, transferable technical/operational skills.
-- **Q09** | Key Frustrations & Blockers
-  - EN: What are your biggest day-to-day technical frustrations, bottlenecks, or blockers that slow down your momentum?
-  - AR: ما هي أبرز نقاط الألم أو الاختناقات التقنية والإجرائية التي تعيق وتيرة عملك حاليًا؟
-  - Rubric: Pain points, bottlenecks, blockers needing improvement.
-- **Q10** | 12-Month Success Definition
-  - EN: What concrete outcomes, key metrics, or accomplishments will define a successful year for you 12 months from now?
-  - AR: ما هي النتائج أو المقاييس المحددة التي إذا تحققت خلال الـ 12 شهرًا القادمة ستعتبر عامك ناجحًا؟
-  - Rubric: Objective metrics, milestones, desired outcomes.
+#### Q01: Current Role & Responsibilities / الدور الحالي والمسؤوليات
+- **EN question:** What is your current role or job title, and what are your core day-to-day responsibilities and primary deliverables?
+- **EN context & guidance:**
+  - Job title and actual day-to-day work
+  - Specific responsibilities and deliverables
+  - Primary focus areas
+- **AR السؤال:** ما هو مسماك الوظيفي الحالي، وما هي مسؤولياتك ومخرجاتك الأساسية في عملك اليومي الفعلي؟
+- **AR السياق والإرشاد:**
+  - المسمى الوظيفي والعمل الفعلي اليومي
+  - المسؤوليات والمخرجات المحددة
+  - مجالات التركيز الرئيسية
 
-### Category 2: Communication Style (Q11–Q18)
-- **Q11** | Response Length Preference
-  - EN: What is your preferred depth and detail level when an AI answers your technical questions, and when should it be concise versus comprehensive?
-  - AR: ما هو مستوى العمق والتفصيل الذي تفضله عند إجابة الذكاء الاصطناعي على أسئلتك، ومتى يكون الإيجاز مطلوبًا ومتى يكون التفصيل ضروريًا؟
-  - Rubric: Depth preference, concise vs detailed thresholds, follow-up behavior.
-- **Q12** | Format Preference
-  - EN: What formatting structure do you prefer for explanations—bullet points, prose, step-by-step guides, or structured tables?
-  - AR: ما هي البنية التنسيقية التي تفضلها للشروحات التقنية—النقاط المحددة، الفقرات السردية، الأدلة خطوة بخطوة، أم الجداول المنظمة؟
-  - Rubric: Bullets vs prose, visual hierarchy, code-first preference.
-- **Q13** | Tone & Voice
-  - EN: What tone and personality do you prefer in your technical interactions—formal, casual, strictly direct, or collaborative?
-  - AR: ما هي النبرة وأسلوب التفاعل الذي تفضله في محادثاتك التقنية—رسمي وتحليلي، عفوي، مباشر وحازم، أم تشاركي؟
-  - Rubric: Formal vs casual, directness, technical partnership style.
-- **Q14** | Disclaimers & Caveats
-  - EN: How should the AI handle uncertainty and risk—do you prefer direct, unhedged answers or explicit caveats and disclaimers?
-  - AR: كيف تفضل أن يتعامل الذكاء الاصطناعي مع حالات عدم اليقين والمخاطر—هل تفضل الإجابات المباشرة الحاسمة أم التحفظ المتوازن مع إبراز التنبيهات؟
-  - Rubric: Hedging preference, directness balance, handling uncertainty.
-- **Q15** | Technical Terminology
-  - EN: What is your comfort level with advanced jargon, and when should specialized domain terms be explained versus assumed?
-  - AR: ما هو مدى ارتياحك للمصطلحات التقنية المتقدمة، ومتى ينبغي شرح المفاهيم التخصصية ومتى يُفترض فهمك المسبق لها؟
-  - Rubric: Jargon comfort, when to explain vs assume knowledge.
-- **Q16** | Option Presentation
-  - EN: When choosing between technical paths, do you prefer a single opinionated recommendation first, or a comparative trade-off analysis of multiple options?
-  - AR: عند المقارنة بين مسارات وحلول تقنية، هل تفضل الحصول على توصية واحدة محددة أولًا، أم تفضل جدول مقارنة يوضح الإيجابيات والسلبيات؟
-  - Rubric: Single recommendation first vs ranked trade-off tables.
-- **Q17** | Feedback & Critique Style
-  - EN: How do you prefer receiving feedback or code reviews—unvarnished and direct, or supportive with context and positive reinforcement?
-  - AR: كيف تفضل تلقي التقييمات ومراجعات الكود—نقد مباشر وصريح دون تمهيد، أم ملاحظات مدعومة بالسياق والتشجيع الإيجابي؟
-  - Rubric: Direct vs cushioned feedback, affirmation needs.
-- **Q18** | Formatting & Aesthetics
-  - EN: What are your visual presentation preferences regarding emoji usage, markdown emphasis, bolding, and code callouts?
-  - AR: ما هي تفضيلاتك الجمالية والبصرية—مثل استخدام الرموز التعبيرية (الإيموجي)، والخط العريض والمائل، وإبراز مقاطع الكود؟
-  - Rubric: Emoji usage, visual emphasis density, code snippet layout.
+#### Q02: Industry & Market Context / سياق القطاع والسوق
+- **EN question:** What industry vertical and market segment do you operate in, and what does your typical customer or client profile look like?
+- **EN context & guidance:**
+  - Industry vertical (e.g., Fintech, SaaS, E-commerce, HealthTech)
+  - Customer or client profile
+  - Market segment or niche
+- **AR السؤال:** ما هو القطاع الصناعي ومجال السوق الذي تعمل فيه، وما هي طبيعة عملائك أو المستخدمين المستهدفين؟
+- **AR السياق والإرشاد:**
+  - القطاع الصناعي (مثل: التقنية المالية، الحوسبة السحابية، التجارة الإلكترونية)
+  - ملف العملاء أو الزبائن
+  - شريحة السوق أو المجال المتخصص
 
-### Category 3: Knowledge & Skills (Q19–Q25)
-- **Q19** | Expert Topics
-  - EN: In which specific technologies, programming languages, architectures, or domains do you possess deep expertise where foundational explanations should be skipped?
-  - AR: ما هي التقنيات، لغات البرمجة، أو المعماريات المحددة التي تمتلك فيها خبرة متقدمة وتفضل تجاوز شروحاتها التأسيسية؟
-  - Rubric: Deep expertise domains, skip-fundamentals topics.
-- **Q20** | Active Learning Areas
-  - EN: What technical skills, frameworks, or engineering practices are you actively developing right now, and what is your desired learning pace?
-  - AR: ما هي المهارات التقنية، أطر العمل، أو الممارسات الهندسية التي تعمل على تطويرها حاليًا، وما هي وتيرة التعلم المفضلة لديك؟
-  - Rubric: In-progress skills, gaps being addressed, pace preference.
-- **Q21** | Beginner Topics
-  - EN: In what technologies or technical domains do you have little or no background, where any assistance must begin with foundational concepts?
-  - AR: ما هي التقنيات أو المجالات التي تمتلك فيها خبرة منعدمة أو محدودة جدًا، وتتطلب شروحات تبدأ من المفاهيم الأساسية؟
-  - Rubric: Zero-background areas, foundational starting point preference.
-- **Q22** | Technical Proficiency & Depth
-  - EN: How would you describe your overall coding fluency, systems design ability, and comfort level with debugging complex distributed issues?
-  - AR: كيف تصف مستوى كفاءتك البرمجية العملية، وقدرتك على تصميم الأنظمة، والتعامل مع الأخطاء والمشكلات المعقدة وتصحيحها؟
-  - Rubric: Implementation depth, system design, debugging confidence.
-- **Q23** | Languages & Multilingual Context
-  - EN: What are your primary working languages (both spoken/written and code), and what are your preferences for code-switching, comments, and terminology?
-  - AR: ما هي لغات عملك الأساسية (سواء الطبيعية أو البرمجية)، وما هي تفضيلاتك بشأن التعليقات البرمجية والخلط بين اللغات والمصطلحات؟
-  - Rubric: Primary/secondary languages, code comments, translation preference.
-- **Q24** | Certifications & Methodologies
-  - EN: What professional certifications, development methodologies (e.g., TDD, DDD, Agile), or engineering standards do you rigorously follow?
-  - AR: ما هي الشهادات المهنية، أو المنهجيات الهندسية (مثل TDD، DDD، Agile)، أو المعايير القياسية التي تلتزم بها في عملك؟
-  - Rubric: Certifications, testing/development methodologies, standards.
-- **Q25** | Intellectual Influences & Mental Models
-  - EN: Which engineering philosophies, authors, or mental models most strongly shape your problem-solving approach and architectural decisions?
-  - AR: ما هي الفلسفات الهندسية، أو المراجع الفكرية، أو النماذج الذهنية التي توجه تفكيرك وأسلوبك في اتخاذ القرارات المعمارية؟
-  - Rubric: Key authors, mental models, guiding philosophies.
+#### Q03: Experience Level / مستوى الخبرة
+- **EN question:** How many years have you been in your current field, and what has your career progression looked like?
+- **EN context & guidance:**
+  - Years of hands-on experience in current field
+  - Career progression and seniority trajectory
+  - Relevant technical background
+- **AR السؤال:** كم عدد سنوات خبرتك في مجالك الحالي، وكيف كان مسار تطورك المهني وخلفيتك السابقة؟
+- **AR السياق والإرشاد:**
+  - عدد سنوات الخبرة العملية في المجال الحالي
+  - التطور المهني ومستوى الأقدمية
+  - الخلفية التقنية ذات الصلة
 
-### Category 4: Tools & Workflows (Q26–Q32)
-- **Q26** | Primary Software Stack
-  - EN: What is your primary development stack, daily engineering tools, languages, and platforms that power your core workflow?
-  - AR: ما هي حزمة البرمجيات الأساسية وأدوات التطوير ولغات البرمجة والمنصات التي تدير من خلالها عملك التقني اليومي؟
-  - Rubric: Daily tools, stack subscriptions, toolchain dependencies.
-- **Q27** | Operating System & Devices
-  - EN: What operating systems, hardware setups, and primary machines do you use, and do you have any device or resource constraints?
-  - AR: ما هي أنظمة التشغيل وإعدادات الأجهزة والأجهزة الأساسية التي تستخدمها، وهل تواجه أي قيود على العتاد أو الموارد؟
-  - Rubric: Primary OS, hardware specs, machine/virtualization constraints.
-- **Q28** | Project Management Approach
-  - EN: What project management methodology (e.g., Kanban, Scrum, GTD) and issue-tracking tools do you rely on to plan and execute work?
-  - AR: ما هي المنهجية التي تتبعها لإدارة مشاريعك (مثل كانبان، سكرام، GTD) وما هي أدوات تتبع المهام التي تعتمد عليها؟
-  - Rubric: Workflow methodology, ticketing tools, review cadence.
-- **Q29** | Writing & Documentation Tools
-  - EN: What tools, formats, and markup languages (e.g., Markdown, Notion, Obsidian) do you prefer for documentation and technical notes?
-  - AR: ما هي الأدوات والتنسيقات (مثل Markdown، Notion، Obsidian) التي تفضل استخدامها لكتابة التوثيق التقني والملاحظات؟
-  - Rubric: Documentation platforms, markup format, knowledge sharing.
-- **Q30** | Communication Platforms & Rhythm
-  - EN: What are your primary communication tools, and do you lean toward asynchronous written communication or real-time meetings?
-  - AR: ما هي قنوات التواصل الأساسية التي تستخدمها، وهل تفضل التواصل الكتابي غير المتزامن أم المكالمات الفورية والاجتماعات؟
-  - Rubric: Primary channels, async vs sync preference, interruptions.
-- **Q31** | Automation Capabilities & CI/CD
-  - EN: What is your comfort level with automation, scripting, and CI/CD pipelines, and what automation tooling do you actively use?
-  - AR: ما هو مستوى تمكنك من كتابة سكربتات الأتمتة وبناء خطوط البناء والنشر المستمر (CI/CD)، وما هي الأدوات التي تعتمد عليها؟
-  - Rubric: Shell scripting, CI/CD experience, automation comfort.
-- **Q32** | Data & Analytics Stack
-  - EN: What databases, analytics platforms, caching layers, and observability tools do you regularly work with or monitor?
-  - AR: ما هي قواعد البيانات، وحزم التخزين المؤقت، ومنصات المراقبة وتتبع أداء الأنظمة التي تتعامل معها بانتظام؟
-  - Rubric: Databases, caches/queues, monitoring and telemetry.
+#### Q04: Team Structure / هيكل الفريق
+- **EN question:** What is your team size and structure, and what is your specific role and reporting relationship within the team?
+- **EN context & guidance:**
+  - Team size and makeup
+  - Your role within the team (IC, lead, collaborator)
+  - Reporting structure and stakeholder touchpoints
+- **AR السؤال:** ما هو حجم فريقك وهيكله الإداري، وما هو موقعك ودورك المحدد ضمن خطوط التبعية والمسؤولية؟
+- **AR السياق والإرشاد:**
+  - حجم الفريق وتكوينه
+  - دورك ضمن الفريق (مساهم فردي، قائد تقني، منسق)
+  - الهيكل الإداري ونقاط التواصل
 
-### Category 5: Decision-Making (Q33–Q38)
-- **Q33** | Technical Risk Tolerance
-  - EN: What is your comfort level with technical experimentation—do you strongly prefer battle-tested, conservative solutions or cutting-edge, experimental stacks?
-  - AR: ما هو مستوى تقبلك للمخاطرة التقنية والتجريب—هل تفضل بشدة الحلول المجرّبة والمستقرة، أم تفضل أحدث التقنيات الواعدة حتى لو كانت تجريبية؟
-  - Rubric: Experimentation vs stability, proven vs bleeding-edge.
-- **Q34** | Primary Engineering Constraint
-  - EN: What is the single most restrictive constraint in your technical work—limited time, budget ceilings, or resource/skill capacity?
-  - AR: ما هو القيد الوحيد الأكثر حسمًا وتأثيرًا على عملك التقني—ضيق الوقت، سقف الميزانية، أم محدودية الموارد والكفاءات؟
-  - Rubric: Most binding constraint (time, budget, capacity).
-- **Q35** | Trade-off Evaluation Framework
-  - EN: When choosing between technical paths, how do you rank speed to deliver, implementation quality, maintainability, and operational cost?
-  - AR: عند المقارنة بين عدة حلول تقنية، كيف ترتب الأولويات بين سرعة التسليم، جودة الكود، قابلية الصيانة، وتكلفة التشغيل؟
-  - Rubric: Criteria hierarchy (velocity vs quality vs cost vs maintenance).
-- **Q36** | Decision Timeline & Cadence
-  - EN: What is your typical decision turnaround—do you require immediate pragmatic answers or deliberate, deep multi-day architectural evaluations?
-  - AR: ما هو الإطار الزمني المعتاد لاتخاذ قراراتك التقنية—هل تحتاج قرارات عملية فورية في اليوم نفسه، أم دراسات معمارية متأنية لعدة أيام؟
-  - Rubric: Turnaround urgency, POC timeframe, release pressure.
-- **Q37** | Decision Authority & Governance
-  - EN: Are you the solo technical authority on your projects, or who are the key stakeholders you must consult, persuade, or seek approval from?
-  - AR: هل أنت صاحب القرار التقني النهائي بمفردك، أم ما هي الأطراف وأصحاب المصلحة الذين يتعين عليك إقناعهم أو أخذ موافقتهم؟
-  - Rubric: Solo authority vs consensus, governance and approvals.
-- **Q38** | Past Lessons & Architectural Guardrails
-  - EN: What major technical mistakes, outages, or hard-learned architectural lessons have shaped your strictest engineering rules and guardrails?
-  - AR: ما هي أبرز الأخطاء المعمارية أو التجارب الصعبة السابقة التي رسخت لديك مبادئ صارمة لا تحيد عنها في بناء الأنظمة؟
-  - Rubric: Past failures, hard-learned boundaries, "never again" rules.
+#### Q05: Current Projects / المشاريع الحالية
+- **EN question:** What primary project or key technical initiative are you currently working on, including its scope, milestones, and upcoming deadlines?
+- **EN context & guidance:**
+  - Primary project or initiative
+  - Key milestones and delivery deadlines
+  - Project scope and technical impact
+- **AR السؤال:** ما هو المشروع التقني الأساسي أو المبادرة الرئيسية التي تعمل عليها حاليًا، وما هو نطاقها وأبرز مواعيدها النهائية؟
+- **AR السياق والإرشاد:**
+  - المشروع أو المبادرة الرئيسية
+  - المراحل الرئيسية ومواعيد التسليم النهائية
+  - نطاق المشروع وتأثيره التقني
 
-### Category 6: Goals & Priorities (Q39–Q44)
-- **Q39** | 90-Day Goal
-  - EN: What is your single most critical objective or delivery milestone to accomplish over the next 90 days, and what are its success criteria?
-  - AR: ما هو هدفك الحاسم والمحدد الذي تسعى لإنجازه خلال الـ 90 يومًا القادمة، وما هي معايير نجاحه واكتماله؟
-  - Rubric: Near-term objective, delivery milestones, success criteria.
-- **Q40** | 1-Year Strategic Vision
-  - EN: What is your primary 1-year career vision or technical growth milestone, and what major outcome will signal its achievement?
-  - AR: ما هي رؤيتك المهنية الاستراتيجية أو القفزة التقنية الرئيسية التي تستهدف تحقيقها بعد عام من الآن؟
-  - Rubric: 1-year trajectory, architectural milestones, seniority goals.
-- **Q41** | Intentional Deprioritizations (Intentional "No's")
-  - EN: What technical topics, tools, or projects are you deliberately deprioritizing or saying "no" to in order to protect your core focus?
-  - AR: ما هي الموضوعات، التقنيات، أو المشاريع التي قررت استبعادها أو قول "لا" لها عمدًا للحفاظ على تركيزك؟
-  - Rubric: Out-of-scope technologies, intentional trade-offs.
-- **Q42** | Non-Negotiable Boundaries
-  - EN: What are your core non-negotiable principles, engineering ethics, or lifestyle boundaries that you will not compromise on?
-  - AR: ما هي ثوابتك وحدودك المهنية والأخلاقية الصارمة التي لا تقبل المساومة عليها في عملك وكتابتك للكود؟
-  - Rubric: Ethical/quality minimums, work-life balance non-negotiables.
-- **Q43** | Extra Time Allocation
-  - EN: If you had 5 additional uninterrupted hours in your technical work week, what high-leverage activity would you invest them in?
-  - AR: إذا أتيحت لك خمس ساعات عمل إضافية غير منقطعة أسبوعيًا، في أي نشاط تقني عالي الأثر ستستثمرها تحديدًا؟
-  - Rubric: Priority allocation of extra capacity (learning, refactoring).
-- **Q44** | Definition of "Enough"
-  - EN: What is your personal definition of "enough"—how do you recognize when a feature, architectural refactor, or work session has reached sufficient completeness?
-  - AR: ما هو تعريفك الشخصي لمعيار "الكفاية"—كيف تدرك أن الميزة البرمجية أو التصميم المعماري قد وصل إلى حد الجودة المطلوب وتتوقف عن الإفراط في التحسين؟
-  - Rubric: Sufficiency criteria vs over-engineering, stopping threshold.
+#### Q06: Work Schedule & Rhythm / جدول العمل وإيقاعه
+- **EN question:** What does your typical daily work schedule look like, including your peak productivity hours, timezone, and work location?
+- **EN context & guidance:**
+  - Typical daily schedule and focus windows
+  - Peak productivity hours
+  - Time zone and work location (remote, hybrid, on-site)
+- **AR السؤال:** كيف يبدو جدول عملك وإيقاعك اليومي المعتاد، وما هي ساعات ذروة إنتاجيتك ومنطقتك الزمنية وموقع عملك؟
+- **AR السياق والإرشاد:**
+  - الجدول اليومي المعتاد وفترات التركيز
+  - ساعات ذروة الإنتاجية
+  - المنطقة الزمنية وموقع العمل (عن بُعد، هجين، مكتبي)
 
-### Category 7: Personal Context (Q45–Q50)
-- **Q45** | Location & Timezone
-  - EN: What is your primary geographical location and timezone, and what regional or latency considerations affect your daily work?
-  - AR: ما هو موقعك الجغرافي ومنطقتك الزمنية، وما هي الاعتبارات الإقليمية أو قيود الاتصال التي تؤثر على عملك اليومي؟
-  - Rubric: Location, UTC offset, regional network/localization context.
-- **Q46** | Energy & Productivity Patterns
-  - EN: During what hours of the day is your focus and cognitive energy at its peak, and when do your energy dips typically occur?
-  - AR: في أي أوقات من اليوم تكون طاقتك الذهنية وتركيزك في ذروته، ومتى تشهد فترات هبوط النشاط عادةً؟
-  - Rubric: Peak performance windows, cognitive rhythms, dips.
-- **Q47** | Learning Style & Retention
-  - EN: What is your preferred learning modality—hands-on building, reading documentation/source code, or video walk-throughs—and what best solidifies your retention?
-  - AR: ما هو أسلوبك المفضل لاكتساب المهارات التقنية—التطبيق العملي المباشر، قراءة التوثيق والكتب، أم المشاهدة المرئية—وما الذي يضمن لك أفضل استيعاب؟
-  - Rubric: Modality preference (hands-on, reading, video), retention habits.
-- **Q48** | Health, Ergonomics & Accessibility Needs
-  - EN: Do you have any ergonomic, sensory, or cognitive constraints (e.g., ADHD focus patterns, eye strain, RSI) that should inform how technical guidance is formatted?
-  - AR: هل لديك أي محددات صحية، جسدية، أو معرفية (مثل متلازمة التركيز/ADHD، إجهاد العين، متلازمة النفق الرسغي) ينبغي مراعاتها في طريقة تقديم المعلومات؟
-  - Rubric: Physical/ergonomic factors, ADHD/cognitive chunking, visual accessibility.
-- **Q49** | Life Situation & Schedule Boundaries
-  - EN: What current personal responsibilities or life stage factors (e.g., family care, studies, secondary commitments) set boundaries on your weekly availability?
-  - AR: ما هي الالتزامات الشخصية أو الظروف الحياتية (مثل رعاية الأسرة، الدراسة، السفر) التي تفرض حدودًا حقيقية على جدولك الأسبوعي؟
-  - Rubric: Caregiving, academic commitments, fixed availability constraints.
-- **Q50** | Recharge & Burnout Prevention
-  - EN: What activities, offline habits, or practices best restore your energy and protect you from technical fatigue when away from code?
-  - AR: ما هي الأنشطة أو الهوايات بعيدًا عن الشاشة التي تساعدك في استعادة صفائك الذهني وتحميك من الإجهاد والاحتراق التقني؟
-  - Rubric: Offline recovery habits, burnout boundaries, mental clarity.
+#### Q07: Budget & Resource Context / سياق الميزانية والإيرادات
+- **EN question:** What resource, budget, or financial constraints govern your work, and how are technical investments or subscriptions allocated?
+- **EN context & guidance:**
+  - Annual revenue or budget range
+  - Resource allocation (cloud, tooling, hardware)
+  - Financial or infrastructure constraints
+- **AR السؤال:** ما هي الموارد المالية أو قيود الميزانية التي تحكم عملك، وكيف يتم تخصيص الموارد للاشتراكات والخدمات التقنية؟
+- **AR السياق والإرشاد:**
+  - نطاق الإيرادات أو الميزانية السنوية
+  - توزيع الموارد (الخدمات السحابية، الأدوات، الأجهزة)
+  - القيود المالية أو البنية التحتية
 
+#### Q08: Previous Roles & Transferable Experience / الأدوار السابقة
+- **EN question:** What previous roles or technical domains have you worked in, and what transferable skills or mental models did you bring with you?
+- **EN context & guidance:**
+  - Prior experience and roles
+  - Transferable technical and operational skills
+  - Career trajectory shifts
+- **AR السؤال:** ما هي الأدوار الوظيفية السابقة التي شغلتها، وما هي المهارات القابلة للنقل التي اكتسبتها منها إلى مجالك الحالي؟
+- **AR السياق والإرشاد:**
+  - الخبرات والأدوار الوظيفية السابقة
+  - المهارات التقنية والتشغيلية القابلة للنقل
+  - التحولات في المسار المهني
+
+#### Q09: Key Frustrations & Blockers / أبرز الإحباطات
+- **EN question:** What are your biggest day-to-day technical frustrations, bottlenecks, or blockers that slow down your momentum?
+- **EN context & guidance:**
+  - Current workflow pain points
+  - Technical bottlenecks or blockers
+  - System or process areas needing improvement
+- **AR السؤال:** ما هي أبرز نقاط الألم أو الاختناقات التقنية والإجرائية التي تعيق وتيرة عملك حاليًا؟
+- **AR السياق والإرشاد:**
+  - نقاط الألم الحالية في سير العمل
+  - الاختناقات التقنية أو العوائق
+  - المجالات والعمليات التي تحتاج إلى تحسين
+
+#### Q10: 12-Month Success Definition / تعريف النجاح خلال 12 شهرًا
+- **EN question:** What concrete outcomes, key metrics, or accomplishments will define a successful year for you 12 months from now?
+- **EN context & guidance:**
+  - Objective success metrics
+  - Key personal or team objectives
+  - Desired career and project outcomes
+- **AR السؤال:** ما هي النتائج أو المقاييس المحددة التي إذا تحققت خلال الـ 12 شهرًا القادمة ستعتبر عامك ناجحًا؟
+- **AR السياق والإرشاد:**
+  - مقاييس النجاح الموضوعية
+  - الأهداف المهنية أو الشخصية الرئيسية
+  - النتائج والمخرجات المنشودة
+
+### Category 2: Communication Style / أسلوب التواصل (Q11–Q18)
+
+#### Q11: Response Length Preference / تفضيل طول الإجابة
+- **EN question:** What is your preferred depth and detail level when an AI answers your technical questions, and when should it be concise versus comprehensive?
+- **EN context & guidance:**
+  - Preferred depth and detail level
+  - When to be concise vs. comprehensive
+  - Threshold for asking follow-up questions
+- **AR السؤال:** ما هو مستوى العمق والتفصيل الذي تفضله عند إجابة الذكاء الاصطناعي على أسئلتك، ومتى يكون الإيجاز مطلوبًا ومتى يكون التفصيل ضروريًا؟
+- **AR السياق والإرشاد:**
+  - العمق ومستوى التفصيل المفضل
+  - معيار الاختيار بين الإيجاز والشمول
+  - حد طرح الأسئلة الاستيضاحية اللاحقة
+
+#### Q12: Format Preference / تنسيق الإجابات المفضل
+- **EN question:** What formatting structure do you prefer for explanations—bullet points, prose, step-by-step guides, or structured tables?
+- **EN context & guidance:**
+  - Bullet points vs. prose
+  - Use of headers and visual hierarchy
+  - Code-first vs. explanation-first preference
+- **AR السؤال:** ما هي البنية التنسيقية التي تفضلها للشروحات التقنية—النقاط المحددة، الفقرات السردية، الأدلة خطوة بخطوة، أم الجداول المنظمة؟
+- **AR السياق والإرشاد:**
+  - النقاط المحددة مقابل النصوص السردية
+  - استخدام العناوين والتدرج البصري
+  - تفضيل البدء بالكود أولًا أم بالشرح أولًا
+
+#### Q13: Tone & Voice / النبرة والأسلوب
+- **EN question:** What tone and personality do you prefer in your technical interactions—formal, casual, strictly direct, or collaborative?
+- **EN context & guidance:**
+  - Formal vs. casual
+  - Technical vs. conversational
+  - Persona and partnership style
+- **AR السؤال:** ما هي النبرة وأسلوب التفاعل الذي تفضله في محادثاتك التقنية—رسمي وتحليلي، عفوي، مباشر وحازم، أم تشاركي؟
+- **AR السياق والإرشاد:**
+  - رسمي مقابل غير رسمي
+  - تقني صارم مقابل حواري سلس
+  - أسلوب وشخصية الشريك التقني
+
+#### Q14: Disclaimers & Caveats / التحفظات وإبراء الذمة
+- **EN question:** How should the AI handle uncertainty and risk—do you prefer direct, unhedged answers or explicit caveats and disclaimers?
+- **EN context & guidance:**
+  - Preference for hedging language
+  - Risk tolerance vs. directness balance
+  - How to state edge-case uncertainty
+- **AR السؤال:** كيف تفضل أن يتعامل الذكاء الاصطناعي مع حالات عدم اليقين والمخاطر—هل تفضل الإجابات المباشرة الحاسمة أم التحفظ المتوازن مع إبراز التنبيهات؟
+- **AR السياق والإرشاد:**
+  - تفضيل العبارات التحوطية والاحترازية
+  - التوازن بين الجرأة والمباشرة وإدارة المخاطر
+  - كيفية التعامل مع الحالات الحدّية
+
+#### Q15: Technical Terminology / المصطلحات التقنية
+- **EN question:** What is your comfort level with advanced jargon, and when should specialized domain terms be explained versus assumed?
+- **EN context & guidance:**
+  - Jargon comfort level
+  - When to explain foundational concepts vs. assume domain knowledge
+  - Industry-specific vocabulary preference
+- **AR السؤال:** ما هو مدى ارتياحك للمصطلحات التقنية المتقدمة، ومتى ينبغي شرح المفاهيم التخصصية ومتى يُفترض فهمك المسبق لها؟
+- **AR السياق والإرشاد:**
+  - مستوى الارتياح للمصطلحات التخصصية
+  - متى يُطلب الشرح التأسيسي ومتى يُفترض الإلمام
+  - تفضيل المصطلحات الخاصة بالقطاع
+
+#### Q16: Option Presentation / طريقة عرض الخيارات والبدائل
+- **EN question:** When choosing between technical paths, do you prefer a single opinionated recommendation first, or a comparative trade-off analysis of multiple options?
+- **EN context & guidance:**
+  - Single best recommendation first
+  - Ranked lists vs. pros/cons trade-off tables
+  - Depth of comparative analysis
+- **AR السؤال:** عند المقارنة بين مسارات وحلول تقنية، هل تفضل الحصول على توصية واحدة محددة أولًا، أم تفضل جدول مقارنة يوضح الإيجابيات والسلبيات؟
+- **AR السياق والإرشاد:**
+  - تقديم أفضل خيار وحيد أولًا
+  - القوائم المرتبة مقابل جداول المقارنة بين المزايا والعيوب
+  - عمق التحليل المقارن للمفاضلات
+
+#### Q17: Feedback & Critique Style / أسلوب التغذية الراجعة والنقد
+- **EN question:** How do you prefer receiving feedback or code reviews—unvarnished and direct, or supportive with context and positive reinforcement?
+- **EN context & guidance:**
+  - Need for affirmation before critique
+  - Preference for direct vs. cushioned feedback
+  - Handling of architectural disagreements
+- **AR السؤال:** كيف تفضل تلقي التقييمات ومراجعات الكود—نقد مباشر وصريح دون تمهيد، أم ملاحظات مدعومة بالسياق والتشجيع الإيجابي؟
+- **AR السياق والإرشاد:**
+  - الحاجة للتشجيع والتقدير قبل النقد
+  - تفضيل النقد الصريح المباشر مقابل الملطف
+  - التعامل مع الاختلافات المعمارية في الرأي
+
+#### Q18: Formatting & Aesthetics / التنسيق والجماليات البصرية
+- **EN question:** What are your visual presentation preferences regarding emoji usage, markdown emphasis, bolding, and code callouts?
+- **EN context & guidance:**
+  - Emoji usage (none, minimal, expressive)
+  - Bold, italics, and highlighting density
+  - Visual structure and code snippet styling
+- **AR السؤال:** ما هي تفضيلاتك الجمالية والبصرية—مثل استخدام الرموز التعبيرية (الإيموجي)، والخط العريض والمائل، وإبراز مقاطع الكود؟
+- **AR السياق والإرشاد:**
+  - استخدام الرموز التعبيرية (ممنوع، نادر، تفاعلي)
+  - كثافة التمييز بالخط العريض والمائل
+  - تنظيم وتنسيق كتل الأكواد البرمجية
+
+### Category 3: Knowledge & Skills / المعرفة والمهارات (Q19–Q25)
+
+#### Q19: Expert Topics / مجالات الخبرة المتقدمة
+- **EN question:** In which specific technologies, programming languages, architectures, or domains do you possess deep expertise where foundational explanations should be skipped?
+- **EN context & guidance:**
+  - Deep expertise domains and primary stacks
+  - Advanced architectural paradigms
+  - Topics where fundamentals must not be re-explained
+- **AR السؤال:** ما هي التقنيات، لغات البرمجة، أو المعماريات المحددة التي تمتلك فيها خبرة متقدمة وتفضل تجاوز شروحاتها التأسيسية؟
+- **AR السياق والإرشاد:**
+  - مجالات الخبرة العميقة وحزم التقنيات الأساسية
+  - الأنماط المعمارية المتقدمة
+  - الموضوعات التي لا داعي لإعادة شرح مفاهيمها الأولية
+
+#### Q20: Active Learning Areas / مجالات التعلم النشط
+- **EN question:** What technical skills, frameworks, or engineering practices are you actively developing right now, and what is your desired learning pace?
+- **EN context & guidance:**
+  - Currently developing skills and active experiments
+  - Concrete knowledge gaps being addressed
+  - Learning pace preference (hands-on, reading-first, guided)
+- **AR السؤال:** ما هي المهارات التقنية، أطر العمل، أو الممارسات الهندسية التي تعمل على تطويرها حاليًا، وما هي وتيرة التعلم المفضلة لديك؟
+- **AR السياق والإرشاد:**
+  - المهارات قيد التطوير والتجارب النشطة
+  - الفجوات المعرفية التي تعمل على سدها
+  - وتيرة وأسلوب التعلم المفضل (تطبيق عملي، قراءة معمقة، توجيه خطوة بخطوة)
+
+#### Q21: Beginner Topics / مجالات المبتدئين
+- **EN question:** In what technologies or technical domains do you have little or no background, where any assistance must begin with foundational concepts?
+- **EN context & guidance:**
+  - Areas with zero or minimal background
+  - Topics requiring foundational explanations and basic setup
+  - Preferred introductory starting points
+- **AR السؤال:** ما هي التقنيات أو المجالات التي تمتلك فيها خبرة منعدمة أو محدودة جدًا، وتتطلب شروحات تبدأ من المفاهيم الأساسية؟
+- **AR السياق والإرشاد:**
+  - المجالات ذات الخلفية المنعدمة أو السطحية
+  - الموضوعات التي تتطلب شروحات تأسيسية وإعدادًا أوليًا
+  - نقطة البداية المفضلة عند تناول هذه الموضوعات
+
+#### Q22: Technical Proficiency & Depth / الكفاءة التقنية والعمق البرمجي
+- **EN question:** How would you describe your overall coding fluency, systems design ability, and comfort level with debugging complex distributed issues?
+- **EN context & guidance:**
+  - Hands-on coding and implementation level
+  - Tool and framework proficiency depth
+  - API, systems integration, and architectural understanding
+- **AR السؤال:** كيف تصف مستوى كفاءتك البرمجية العملية، وقدرتك على تصميم الأنظمة، والتعامل مع الأخطاء والمشكلات المعقدة وتصحيحها؟
+- **AR السياق والإرشاد:**
+  - مستوى كتابة الكود والتنفيذ العملي
+  - عمق التمكن من الأدوات وأطر العمل
+  - فهم واجهات برمجة التطبيقات (APIs) وتكامل الأنظمة وتصميم المعماريات
+
+#### Q23: Languages & Multilingual Context / اللغات وسياق تعدد اللغات
+- **EN question:** What are your primary working languages (both spoken/written and code), and what are your preferences for code-switching, comments, and terminology?
+- **EN context & guidance:**
+  - Primary spoken and technical language
+  - Secondary working languages
+  - Code-switching and technical translation preferences
+- **AR السؤال:** ما هي لغات عملك الأساسية (سواء الطبيعية أو البرمجية)، وما هي تفضيلاتك بشأن التعليقات البرمجية والخلط بين اللغات والمصطلحات؟
+- **AR السياق والإرشاد:**
+  - اللغة الأساسية للتواصل والعمل التقني
+  - اللغات الثانوية المستخدمة
+  - تفضيل تعريب المصطلحات مقابل الحفاظ عليها بلغتها الإنجليزية
+
+#### Q24: Certifications & Methodologies / الشهادات والمنهجيات البرمجية
+- **EN question:** What professional certifications, development methodologies (e.g., TDD, DDD, Agile), or engineering standards do you rigorously follow?
+- **EN context & guidance:**
+  - Professional certifications held or pursued
+  - Development frameworks and testing standards
+  - Industry compliance and architectural guidelines
+- **AR السؤال:** ما هي الشهادات المهنية، أو المنهجيات الهندسية (مثل TDD، DDD، Agile)، أو المعايير القياسية التي تلتزم بها في عملك؟
+- **AR السياق والإرشاد:**
+  - الشهادات المهنية الحالية أو المستهدفة
+  - منهجيات التطوير ومعايير الاختبار
+  - المعايير الهندسية وأفضل الممارسات المتبعة
+
+#### Q25: Intellectual Influences & Mental Models / المرجعيات الفكرية والنماذج الذهنية
+- **EN question:** Which engineering philosophies, authors, or mental models most strongly shape your problem-solving approach and architectural decisions?
+- **EN context & guidance:**
+  - Key thinkers, books, or technical authors
+  - Core mental models (e.g., inversion, first principles, YAGNI)
+  - Architectural philosophies that guide your choices
+- **AR السؤال:** ما هي الفلسفات الهندسية، أو المراجع الفكرية، أو النماذج الذهنية التي توجه تفكيرك وأسلوبك في اتخاذ القرارات المعمارية؟
+- **AR السياق والإرشاد:**
+  - أبرز المفكرين، الكتب، أو المراجع التقنية المؤثرة فيك
+  - النماذج الذهنية الأساسية (مثل المبادئ الأولى، البساطة، التجريد)
+  - الفلسفات المعمارية التي توجه قراراتك
+
+### Category 4: Tools & Workflows / الأدوات وسير العمل (Q26–Q32)
+
+#### Q26: Primary Software Stack / حزمة البرمجيات الأساسية
+- **EN question:** What is your primary development stack, daily engineering tools, languages, and platforms that power your core workflow?
+- **EN context & guidance:**
+  - Main tools, frameworks, and programming platforms
+  - Software subscriptions and developer environments
+  - Integration workflows and toolchain dependencies
+- **AR السؤال:** ما هي حزمة البرمجيات الأساسية وأدوات التطوير ولغات البرمجة والمنصات التي تدير من خلالها عملك التقني اليومي؟
+- **AR السياق والإرشاد:**
+  - الأدوات والمنصات وأطر العمل الأساسية
+  - الاشتراكات البرمجية وبيئات التطوير المتكاملة (IDEs)
+  - تفضيلات الربط والتكامل بين الأدوات
+
+#### Q27: Operating System & Devices / نظام التشغيل والأجهزة
+- **EN question:** What operating systems, hardware setups, and primary machines do you use, and do you have any device or resource constraints?
+- **EN context & guidance:**
+  - Primary OS (macOS, Windows, Linux distro)
+  - Hardware specifications and development machines
+  - Hardware, containerization, or virtualization constraints
+- **AR السؤال:** ما هي أنظمة التشغيل وإعدادات الأجهزة والأجهزة الأساسية التي تستخدمها، وهل تواجه أي قيود على العتاد أو الموارد؟
+- **AR السياق والإرشاد:**
+  - نظام التشغيل الرئيسي (ماك، ويندوز، توزيعة لينكس)
+  - مواصفات الأجهزة والبيئة المادية للعمل
+  - قيود العتاد، أو الحاويات، أو البيئات الافتراضية
+
+#### Q28: Project Management Approach / منهجية إدارة المشاريع
+- **EN question:** What project management methodology (e.g., Kanban, Scrum, GTD) and issue-tracking tools do you rely on to plan and execute work?
+- **EN context & guidance:**
+  - Work management philosophy (Agile, Kanban, GTD, Shape Up)
+  - Tools and ticketing systems (Jira, Linear, GitHub Projects)
+  - Planning cadences and review rhythms
+- **AR السؤال:** ما هي المنهجية التي تتبعها لإدارة مشاريعك (مثل كانبان، سكرام، GTD) وما هي أدوات تتبع المهام التي تعتمد عليها؟
+- **AR السياق والإرشاد:**
+  - منهجية إدارة العمل (Agile، Kanban، GTD، Shape Up)
+  - منصات التتبع وإدارة التذاكر (Jira، Linear، GitHub Projects)
+  - وتيرة التخطيط ومراجعة التقدم
+
+#### Q29: Writing & Documentation Tools / أدوات الكتابة والتوثيق
+- **EN question:** What tools, formats, and markup languages (e.g., Markdown, Notion, Obsidian) do you prefer for documentation and technical notes?
+- **EN context & guidance:**
+  - Preferred writing and note-taking platforms
+  - Markup preferences (Markdown, AsciiDoc, Notion, Confluence)
+  - Collaboration and knowledge-base sharing needs
+- **AR السؤال:** ما هي الأدوات والتنسيقات (مثل Markdown، Notion، Obsidian) التي تفضل استخدامها لكتابة التوثيق التقني والملاحظات؟
+- **AR السياق والإرشاد:**
+  - منصات التدوين والتوثيق المفضلة
+  - لغات التنسيق (Markdown، Notion، Confluence)
+  - احتياجات المشاركة والتعاون الجماعي في المعرفة
+
+#### Q30: Communication Platforms & Rhythm / منصات التواصل وإيقاع التفاعل
+- **EN question:** What are your primary communication tools, and do you lean toward asynchronous written communication or real-time meetings?
+- **EN context & guidance:**
+  - Primary messaging platforms (Slack, Discord, Teams, Email)
+  - Preference between async documentation vs. synchronous calls
+  - Availability and interruption boundaries
+- **AR السؤال:** ما هي قنوات التواصل الأساسية التي تستخدمها، وهل تفضل التواصل الكتابي غير المتزامن أم المكالمات الفورية والاجتماعات؟
+- **AR السياق والإرشاد:**
+  - تطبيقات المراسلة الأساسية (سلاك، ديسكورد، تيمز، البريد الإلكتروني)
+  - تفضيل التوثيق غير المتزامن مقابل الاتصال المتزامن
+  - حدود التوفر وإدارة المقاطعات أثناء العمل
+
+#### Q31: Automation Capabilities & CI/CD / قدرات الأتمتة وخطوط النشر المستمر
+- **EN question:** What is your comfort level with automation, scripting, and CI/CD pipelines, and what automation tooling do you actively use?
+- **EN context & guidance:**
+  - Comfort with shell scripting, GitHub Actions, Docker, Makefiles
+  - Current automation footprint in daily tasks
+  - Willingness to adopt new automation tools
+- **AR السؤال:** ما هو مستوى تمكنك من كتابة سكربتات الأتمتة وبناء خطوط البناء والنشر المستمر (CI/CD)، وما هي الأدوات التي تعتمد عليها؟
+- **AR السياق والإرشاد:**
+  - التمكن من سكربتات الطرفية، GitHub Actions، Docker، Makefiles
+  - حجم الأتمتة المطبق فعليًا في مهامك اليومية
+  - الرغبة في تبني أدوات أتمتة جديدة
+
+#### Q32: Data & Analytics Stack / حزمة البيانات والتحليلات والمراقبة
+- **EN question:** What databases, analytics platforms, caching layers, and observability tools do you regularly work with or monitor?
+- **EN context & guidance:**
+  - Primary databases (PostgreSQL, MongoDB, SQLite, etc.)
+  - Caching and queuing systems (Redis, Kafka, RabbitMQ)
+  - Logging, monitoring, and telemetry tools
+- **AR السؤال:** ما هي قواعد البيانات، وحزم التخزين المؤقت، ومنصات المراقبة وتتبع أداء الأنظمة التي تتعامل معها بانتظام؟
+- **AR السياق والإرشاد:**
+  - قواعد البيانات الأساسية (PostgreSQL، MongoDB، SQLite، وغيرها)
+  - أنظمة التخزين المؤقت والرسائل (Redis، Kafka، RabbitMQ)
+  - أدوات الرصد، السجلات، وتتبع المقاييس التشغيلية
+
+### Category 5: Decision-Making / صنع القرار (Q33–Q38)
+
+#### Q33: Technical Risk Tolerance / مستوى تقبل المخاطر التقنية
+- **EN question:** What is your comfort level with technical experimentation—do you strongly prefer battle-tested, conservative solutions or cutting-edge, experimental stacks?
+- **EN context & guidance:**
+  - Comfort with experimentation vs. stability
+  - Preference for proven vs. bleeding-edge libraries
+  - Acceptable failure rate in prototyping
+- **AR السؤال:** ما هو مستوى تقبلك للمخاطرة التقنية والتجريب—هل تفضل بشدة الحلول المجرّبة والمستقرة، أم تفضل أحدث التقنيات الواعدة حتى لو كانت تجريبية؟
+- **AR السياق والإرشاد:**
+  - الارتياح للتجريب مقابل تفضيل الاستقرار
+  - الحلول المعتمدة والمثبتة مقابل التقنيات الحديثة غير المستقرة
+  - نسبة الفشل المقبولة أثناء بناء النماذج الأولية
+
+#### Q34: Primary Engineering Constraint / القيد الهندسي الأساسي
+- **EN question:** What is the single most restrictive constraint in your technical work—limited time, budget ceilings, or resource/skill capacity?
+- **EN context & guidance:**
+  - Time availability and hard deadlines
+  - Financial, infrastructure, or license limits
+  - Team or individual resource boundaries
+- **AR السؤال:** ما هو القيد الوحيد الأكثر حسمًا وتأثيرًا على عملك التقني—ضيق الوقت، سقف الميزانية، أم محدودية الموارد والكفاءات؟
+- **AR السياق والإرشاد:**
+  - توفر الوقت والمواعيد النهائية الصارمة
+  - القيود المالية أو تكاليف التراخيص والبنية التحتية
+  - سعة الفريق أو قيود القدرات الفردية
+
+#### Q35: Trade-off Evaluation Framework / معايير المفاضلة والتقييم
+- **EN question:** When choosing between technical paths, how do you rank speed to deliver, implementation quality, maintainability, and operational cost?
+- **EN context & guidance:**
+  - Primary decision criteria
+  - Cost vs. quality vs. velocity hierarchy
+  - How you weigh short-term hacks vs. long-term architecture
+- **AR السؤال:** عند المقارنة بين عدة حلول تقنية، كيف ترتب الأولويات بين سرعة التسليم، جودة الكود، قابلية الصيانة، وتكلفة التشغيل؟
+- **AR السياق والإرشاد:**
+  - المعيار الأهم في حسم القرار
+  - ترتيب الأولويات بين التكلفة، الجودة، وسرعة الإنجاز
+  - الموازنة بين الحلول السريعة المؤقتة والمعماريات طويلة المدى
+
+#### Q36: Decision Timeline & Cadence / الإطار الزمني لاتخاذ القرار
+- **EN question:** What is your typical decision turnaround—do you require immediate pragmatic answers or deliberate, deep multi-day architectural evaluations?
+- **EN context & guidance:**
+  - Urgency level and turnaround expectation
+  - Time available for proof-of-concept testing
+  - Deadline and release pressure
+- **AR السؤال:** ما هو الإطار الزمني المعتاد لاتخاذ قراراتك التقنية—هل تحتاج قرارات عملية فورية في اليوم نفسه، أم دراسات معمارية متأنية لعدة أيام؟
+- **AR السياق والإرشاد:**
+  - مستوى الإلحاح وسرعة الاستجابة المطلوبة
+  - الوقت المتاح لبناء نماذج إثبات المفهوم (POC)
+  - ضغوط المواعيد النهائية ومواسم الإطلاق
+
+#### Q37: Decision Authority & Governance / سلطة اتخاذ القرار وأصحاب المصلحة
+- **EN question:** Are you the solo technical authority on your projects, or who are the key stakeholders you must consult, persuade, or seek approval from?
+- **EN context & guidance:**
+  - Solo decision maker vs. team consensus requirement
+  - Stakeholders to convince (leadership, clients, security)
+  - Formal approval or RFC review processes
+- **AR السؤال:** هل أنت صاحب القرار التقني النهائي بمفردك، أم ما هي الأطراف وأصحاب المصلحة الذين يتعين عليك إقناعهم أو أخذ موافقتهم؟
+- **AR السياق والإرشاد:**
+  - صانع قرار منفرد مقابل الحاجة لتوافق الفريق
+  - أصحاب المصلحة الواجب إقناعهم (الإدارة، العملاء، مسؤولو الأمان)
+  - إجراءات الاعتماد الرسمية أو مراجعات RFC
+
+#### Q38: Past Lessons & Architectural Guardrails / الدروس السابقة والضوابط الصارمة
+- **EN question:** What major technical mistakes, outages, or hard-learned architectural lessons have shaped your strictest engineering rules and guardrails?
+- **EN context & guidance:**
+  - Past architectural or operational mistakes to avoid
+  - Hard-learned rules and boundaries
+  - "Never again" patterns in your development philosophy
+- **AR السؤال:** ما هي أبرز الأخطاء المعمارية أو التجارب الصعبة السابقة التي رسخت لديك مبادئ صارمة لا تحيد عنها في بناء الأنظمة؟
+- **AR السياق والإرشاد:**
+  - أخطاء سابقة في التصميم أو التشغيل تتجنب تكرارها
+  - محددات مستفادة أصبحت قواعد ثابتة
+  - أنماط "محظور استخدامها" في فلسفتك التطويرية
+
+### Category 6: Goals & Priorities / الأهداف والأولويات (Q39–Q44)
+
+#### Q39: 90-Day Goal / هدف التسعين يومًا
+- **EN question:** What is your single most critical objective or delivery milestone to accomplish over the next 90 days, and what are its success criteria?
+- **EN context & guidance:**
+  - Specific near-term technical or project objective
+  - Measurable checkpoints and key dates
+  - Concrete definition of completion
+- **AR السؤال:** ما هو هدفك الحاسم والمحدد الذي تسعى لإنجازه خلال الـ 90 يومًا القادمة، وما هي معايير نجاحه واكتماله؟
+- **AR السياق والإرشاد:**
+  - هدف محدد وواضح قصير الأجل
+  - مراحل إنجاز رئيسية ومواعيد تحققها
+  - معيار حاسم لاكتمال الهدف
+
+#### Q40: 1-Year Strategic Vision / رؤية العام الواحد
+- **EN question:** What is your primary 1-year career vision or technical growth milestone, and what major outcome will signal its achievement?
+- **EN context & guidance:**
+  - Long-term technical or career direction
+  - Major architectural or organizational outcomes
+  - Targeted seniority, authority, or impact level
+- **AR السؤال:** ما هي رؤيتك المهنية الاستراتيجية أو القفزة التقنية الرئيسية التي تستهدف تحقيقها بعد عام من الآن؟
+- **AR السياق والإرشاد:**
+  - الاتجاه التقني والمهني طويل المدى
+  - النتائج والإنجازات المعمارية الكبرى
+  - مستوى الأثر أو التطور المستهدف
+
+#### Q41: Intentional Deprioritizations (Intentional "No's") / الرفض المتعمد وتحديد الأولويات
+- **EN question:** What technical topics, tools, or projects are you deliberately deprioritizing or saying "no" to in order to protect your core focus?
+- **EN context & guidance:**
+  - Explicitly deprioritized languages or frameworks
+  - Out-of-scope initiatives or distractions
+  - What you have consciously chosen *not* to build or learn right now
+- **AR السؤال:** ما هي الموضوعات، التقنيات، أو المشاريع التي قررت استبعادها أو قول "لا" لها عمدًا للحفاظ على تركيزك؟
+- **AR السياق والإرشاد:**
+  - لغات أو أطر عمل جرى خفض أولويتها عمدًا
+  - المبادرات الخارجة عن نطاق اهتمامك الحالي
+  - ما قررت بوعي عدم بنائه أو تعلمه في الوقت الراهن
+
+#### Q42: Non-Negotiable Boundaries / الثوابت غير القابلة للتفاوض
+- **EN question:** What are your core non-negotiable principles, engineering ethics, or lifestyle boundaries that you will not compromise on?
+- **EN context & guidance:**
+  - Hard operational and ethical constraints
+  - Code quality or testing minimum standards
+  - Work-life balance and schedule boundaries
+- **AR السؤال:** ما هي ثوابتك وحدودك المهنية والأخلاقية الصارمة التي لا تقبل المساومة عليها في عملك وكتابتك للكود؟
+- **AR السياق والإرشاد:**
+  - القيود التشغيلية والأخلاقية الصارمة
+  - المعايير الدنيا لجودة الكود واختباره
+  - الحدود الفاصلة للحياة الشخصية وجدول العمل
+
+#### Q43: Extra Time Allocation / استخدام الوقت الإضافي
+- **EN question:** If you had 5 additional uninterrupted hours in your technical work week, what high-leverage activity would you invest them in?
+- **EN context & guidance:**
+  - Investment in learning vs. refactoring vs. prototyping
+  - Unmet priorities revealed by hypothetical extra capacity
+  - High-impact growth areas waiting for available time
+- **AR السؤال:** إذا أتيحت لك خمس ساعات عمل إضافية غير منقطعة أسبوعيًا، في أي نشاط تقني عالي الأثر ستستثمرها تحديدًا؟
+- **AR السياق والإرشاد:**
+  - كيفية توظيف الساعات (تعلم، إعادة هيكلة، بناء مشاريع جانبية)
+  - الأولويات المؤجلة التي يكشفها توفر هذا الوقت
+  - مجالات التطوير التي تنتظر توفر السعة الزمنية
+
+#### Q44: Definition of "Enough" / تعريف «الكفاية» والحد الكافي
+- **EN question:** What is your personal definition of "enough"—how do you recognize when a feature, architectural refactor, or work session has reached sufficient completeness?
+- **EN context & guidance:**
+  - Sufficiency threshold vs. perfectionism
+  - Metric for "good enough for production"
+  - Criteria for stopping further iteration or optimization
+- **AR السؤال:** ما هو تعريفك الشخصي لمعيار "الكفاية"—كيف تدرك أن الميزة البرمجية أو التصميم المعماري قد وصل إلى حد الجودة المطلوب وتتوقف عن الإفراط في التحسين؟
+- **AR السياق والإرشاد:**
+  - حد الاكتفاء مقابل الوقوع في فخ المثالية المفرطة
+  - معيار "جاهز للإنتاج بما يكفي"
+  - مؤشر إيقاف التعديلات والتحسينات الإضافية
+
+### Category 7: Personal Context / السياق الشخصي (Q45–Q50)
+
+#### Q45: Location & Timezone / الموقع الجغرافي والمنطقة الزمنية
+- **EN question:** What is your primary geographical location and timezone, and what regional or latency considerations affect your daily work?
+- **EN context & guidance:**
+  - Geographic region and city
+  - Time zone offset (UTC / local)
+  - Regional network, infrastructure, or localization needs
+- **AR السؤال:** ما هو موقعك الجغرافي ومنطقتك الزمنية، وما هي الاعتبارات الإقليمية أو قيود الاتصال التي تؤثر على عملك اليومي؟
+- **AR السياق والإرشاد:**
+  - الموقع الجغرافي والمدينة
+  - فارق المنطقة الزمنية عن توقيت غرينتش (UTC)
+  - الاعتبارات الإقليمية لسرعة الشبكة أو متطلبات التعريب
+
+#### Q46: Energy & Productivity Patterns / أنماط الطاقة والإنتاجية
+- **EN question:** During what hours of the day is your focus and cognitive energy at its peak, and when do your energy dips typically occur?
+- **EN context & guidance:**
+  - Peak performance and deep-work hours
+  - Cognitive energy fluctuations across the day
+  - Night owl vs. early bird cadence
+- **AR السؤال:** في أي أوقات من اليوم تكون طاقتك الذهنية وتركيزك في ذروته، ومتى تشهد فترات هبوط النشاط عادةً؟
+- **AR السياق والإرشاد:**
+  - ساعات العمل العميق والأداء العالي
+  - تقلبات الطاقة الذهنية على مدار اليوم
+  - نمط الإنتاجية (الصباح الباكر مقابل ساعات الليل المتأخرة)
+
+#### Q47: Learning Style & Retention / أسلوب التعلم وترسيخ المعرفة
+- **EN question:** What is your preferred learning modality—hands-on building, reading documentation/source code, or video walk-throughs—and what best solidifies your retention?
+- **EN context & guidance:**
+  - Hands-on experimentation vs. structured reading vs. video tutorials
+  - Learning pace preference
+  - Retention reinforcement techniques (building notes, toy projects, teaching)
+- **AR السؤال:** ما هو أسلوبك المفضل لاكتساب المهارات التقنية—التطبيق العملي المباشر، قراءة التوثيق والكتب، أم المشاهدة المرئية—وما الذي يضمن لك أفضل استيعاب؟
+- **AR السياق والإرشاد:**
+  - التجريب المباشر مقابل القراءة المنهجية والدروس المرئية
+  - وتيرة التعلم المفضلة
+  - أساليب تثبيت المعرفة (تدوين الملاحظات، بناء مشاريع تجريبية)
+
+#### Q48: Health, Ergonomics & Accessibility Needs / متطلبات الصحة والراحة الذهنية وإمكانية الوصول
+- **EN question:** Do you have any ergonomic, sensory, or cognitive constraints (e.g., ADHD focus patterns, eye strain, RSI) that should inform how technical guidance is formatted?
+- **EN context & guidance:**
+  - Physical or ergonomic factors (RSI, posture, eye fatigue)
+  - Cognitive or focus preferences (ADHD-friendly chunking, low distraction)
+  - Visual accessibility needs (contrast, font density)
+- **AR السؤال:** هل لديك أي محددات صحية، جسدية، أو معرفية (مثل متلازمة التركيز/ADHD، إجهاد العين، متلازمة النفق الرسغي) ينبغي مراعاتها في طريقة تقديم المعلومات؟
+- **AR السياق والإرشاد:**
+  - عوامل الإجهاد الجسدي (إجهاد النظر، الجلسة، آلام المعصم)
+  - تفضيلات التركيز الذهني (تقسيم المعلومات لقطع صغيرة، تقليل المشتتات)
+  - متطلبات إمكانية الوصول البصرية وتنظيم كثافة النصوص
+
+#### Q49: Life Situation & Schedule Boundaries / تأثير الالتزامات والظروف الحياتية
+- **EN question:** What current personal responsibilities or life stage factors (e.g., family care, studies, secondary commitments) set boundaries on your weekly availability?
+- **EN context & guidance:**
+  - Family or caregiving responsibilities
+  - Competing academic or business commitments
+  - Rigid scheduling constraints vs. flexible hours
+- **AR السؤال:** ما هي الالتزامات الشخصية أو الظروف الحياتية (مثل رعاية الأسرة، الدراسة، السفر) التي تفرض حدودًا حقيقية على جدولك الأسبوعي؟
+- **AR السياق والإرشاد:**
+  - المسؤوليات العائلية ورعاية الأبناء أو الأقارب
+  - الالتزامات الدراسية أو المشاريع الإضافية
+  - حدود الساعات الثابتة مقابل مرونة الأوقات
+
+#### Q50: Recharge & Burnout Prevention / استعادة الطاقة والوقاية من الاحتراق المهني
+- **EN question:** What activities, offline habits, or practices best restore your energy and protect you from technical fatigue when away from code?
+- **EN context & guidance:**
+  - What actively restores mental clarity
+  - Offline hobbies and stress relief
+  - Renewal practices and boundary protection
+- **AR السؤال:** ما هي الأنشطة أو الهوايات بعيدًا عن الشاشة التي تساعدك في استعادة صفائك الذهني وتحميك من الإجهاد والاحتراق التقني؟
+- **AR السياق والإرشاد:**
+  - الأنشطة التي تجدد الطاقة بفاعلية
+  - الهوايات البعيدة عن التكنولوجيا وتقليل التوتر
+  - ممارسات تجديد النشاط وحماية الحدود الشخصية
 </QUESTIONS_BANK>
 
 ## Canonical profile and output preference
@@ -508,4 +908,4 @@ flowchart TD
     class DONE terminal
 ```
 
-**Edge-case notes:** A supplied profile is optional; when present, its facts participate in contradiction checks, and when absent the interview proceeds using answers collected in the current session. If the user leaves output preference unspecified, State 5 applies `english_only`; `none` still emits canonical `profile.json` while omitting localized exports. Arabic-only output still retains the canonical English profile as the SSOT, then emits both derived Arabic artifacts. The prompt defines no timeout, persistence, or resume procedure for user drop-offs, so the graph keeps the interview at the pending pair without implying recovery behavior. The canonical question bank embeds immutable IDs `Q01` through `Q50` directly in the prompt, ensuring stable pacing and deterministic turn tracking.
+**Edge-case notes:** A supplied profile is optional; when present, its facts participate in contradiction checks, and when absent the interview proceeds using answers collected in the current session. If the user leaves output preference unspecified, State 5 applies `english_only`; `none` still emits canonical `profile.json` while omitting localized exports. Arabic-only output still retains the canonical English profile as the SSOT, then emits both derived Arabic artifacts. The prompt defines no timeout, persistence, or resume procedure for user drop-offs, so the graph keeps the interview at the pending pair without implying recovery behavior. The generated question-bank block includes immutable IDs `Q01` through `Q50` and their bilingual text, ensuring stable pacing and deterministic turn tracking.
