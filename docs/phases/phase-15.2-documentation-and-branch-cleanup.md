@@ -8,7 +8,7 @@ This is a small repository-maintenance phase. It does not change server behavior
 
 ## 2. Why This Cleanup Matters
 
-* **Correct spelling improves trust and navigation.** The misspelling `Qusetions` in documentation titles or references makes the project look unfinished and can leave inconsistent names in links and search results. Correcting every documentation occurrence gives readers one predictable spelling: `Questions`.
+* **Correct spelling improves trust and navigation.** A misspelled word in documentation titles or references makes the project look unfinished and can leave inconsistent names in links and search results. Correcting it gives readers one predictable spelling: `Questions`.
 * **The README should lead with the product's current primary path.** The local MCP server now provides the interactive interview and profile integration. A README that leads with the older manual-prompt workflow makes setup harder to discover and understates the implemented product. Manual prompts remain useful as an alternate path and should be presented accordingly.
 * **Retiring a completed branch reduces repository clutter.** Keeping an obsolete refactor branch advertised locally and remotely can confuse contributors about which line of development is active. Confirm its changes are represented in the maintained history before deleting either ref.
 
@@ -16,7 +16,7 @@ This is a small repository-maintenance phase. It does not change server behavior
 
 ### 3.1 Documentation Spelling
 
-Search documentation files for the exact typo `Qusetions`, correct it to `Questions`, and update any affected filenames or links consistently. Review the resulting references so links still point to the canonical question-bank and phase documentation.
+Search documentation files for the question-bank spelling error, correct it to `Questions`, and update any affected filenames or links consistently. Review the resulting references so links still point to the canonical question-bank and phase documentation.
 
 ### 3.2 MCP-First README
 
@@ -34,7 +34,7 @@ Inspect local and remote refs, compare the branch's unique commits with the main
 
 ## 4. Implementation Order
 
-1. Inventory all documentation occurrences of `Qusetions` and inspect related links and filenames.
+1. Inventory all question-bank spelling errors in documentation and inspect related links and filenames.
 2. Correct the spelling and update references together.
 3. Rework the root README around the MCP server and retain manual prompts as the alternate workflow.
 4. Verify local and remote branch provenance and reachability before retiring `refactore-v1`.

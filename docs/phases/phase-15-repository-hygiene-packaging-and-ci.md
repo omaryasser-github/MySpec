@@ -12,7 +12,7 @@ Make the MySpec repository professional, legally clear, and reliably installable
 Specifically:
 1. **Packaging Fix (Step 4 of Plan):** Fix the question bank path resolution bug so that question assets are properly packaged as package data and loaded via `importlib.resources`, allowing the MCP server to run anywhere outside of the git source tree.
 2. **Licensing & Metadata (Step 2 of Plan):** Add a canonical MIT `LICENSE` file and declare packaging metadata, license, and extras in `pyproject.toml`.
-3. **Repository Hygiene (Step 6 of Plan):** Resolve file naming typos (`docs/phases/phase-02-Qusetions-Matrix-Arch.md` $\rightarrow$ `docs/phases/phase-02-questions-matrix-arch.md`), update `.gitignore` with exact addition/removal rules to safely exclude generated runtime output in `output/` while keeping the tracked template `output/output_generation_prompt.md`, and prune stale branch references.
+3. **Repository Hygiene (Step 6 of Plan):** Use the canonical phase filename `docs/phases/phase-02-questions-matrix-arch.md`, update `.gitignore` with exact addition/removal rules to safely exclude generated runtime output in `output/` while keeping the tracked template `output/output_generation_prompt.md`, and prune stale branch references.
 4. **Continuous Integration (Step 3 of Plan):** Implement a robust GitHub Actions CI workflow covering Python 3.10, 3.11, and 3.12 (matching `pyproject.toml`'s `requires-python = ">=3.10"`) that executes the test suite, builds the wheel package, and verifies installation in a clean environment.
 
 ---
@@ -70,11 +70,7 @@ Update `mcp-server/pyproject.toml` to complete standard PEP 621 metadata:
 ### 3.3 Licensing & Repository Hygiene
 
 1. **Root `LICENSE`:** Add standard MIT License text at the repository root: `Copyright (c) 2026 Omar Eldeeb`.
-2. **Filename Consistency:** Rename `docs/phases/phase-02-Qusetions-Matrix-Arch.md` to `docs/phases/phase-02-questions-matrix-arch.md` using `git mv` with the exact casing:
-   ```bash
-   git mv docs/phases/phase-02-Qusetions-Matrix-Arch.md docs/phases/phase-02-questions-matrix-arch.md
-   ```
-   Update all references to the old name across `docs/phases/phase-09.2-system-consistency-and-profile-update.md`, `docs/phases/phase-09.4-repository-cleanup-and-naming-consistency.md`, and `docs/doc/MySpec Phased Plan.md`.
+2. **Filename Consistency:** The phase file uses the canonical path `docs/phases/phase-02-questions-matrix-arch.md`. Keep references in `docs/phases/phase-09.2-system-consistency-and-profile-update.md`, `docs/phases/phase-09.4-repository-cleanup-and-naming-consistency.md`, and `docs/doc/MySpec Phased Plan.md` consistent with this name.
 3. **Artifact Isolation (`.gitignore`):**
    - The file `output/output_generation_prompt.md` is an authoritative template and is already tracked by git. Keep it tracked.
    - Ignore generated user profiles and run artifacts in `output/` by appending the following exact lines to `.gitignore`:
@@ -112,7 +108,7 @@ Create `.github/workflows/ci.yml` with the following contract:
 * **Modify**: `mcp-server/pyproject.toml` (license metadata, dev extras, package-data configuration)
 * **Modify**: `mcp-server/src/myspec_mcp_server/questions.py` (replace fragile parent traversal with `importlib.resources`)
 * **Relocate/Copy**: Move or synchronize question bank files to `mcp-server/src/myspec_mcp_server/questions/`
-* **Rename**: `docs/phases/phase-02-Qusetions-Matrix-Arch.md` $\rightarrow$ `docs/phases/phase-02-questions-matrix-arch.md`
+* **Canonical filename**: `docs/phases/phase-02-questions-matrix-arch.md`
 * **Modify**: `.gitignore` (add rules to ignore `output/*` while preserving `!output/output_generation_prompt.md`)
 * **Modify**: `README.md` and `mcp-server/README.md` (add CI badge, update interview tool descriptions, align package name)
 * **Modify**: `mcp-server/tests/test_questions.py` and `test_server.py` (verify package-relative question bank loading)
@@ -125,7 +121,7 @@ Create `.github/workflows/ci.yml` with the following contract:
 
 1. Create `LICENSE` at the root directory with MIT terms and copyright holder.
 2. Update `mcp-server/pyproject.toml` to include license metadata, authors, package-data directives, and `[project.optional-dependencies]` dev table.
-3. Execute `git mv docs/phases/phase-02-Qusetions-Matrix-Arch.md docs/phases/phase-02-questions-matrix-arch.md` and update referring phase documents (`phase-09.2`, `phase-09.4`, `MySpec Phased Plan.md`).
+3. Confirm the canonical phase filename is `docs/phases/phase-02-questions-matrix-arch.md` and update referring phase documents (`phase-09.2`, `phase-09.4`, `MySpec Phased Plan.md`).
 4. Update `.gitignore` with exact lines:
    ```gitignore
    # Generated runtime output (keep template prompt tracked)
@@ -136,7 +132,7 @@ Create `.github/workflows/ci.yml` with the following contract:
 #### Stage 1 Acceptance Criteria
 * `LICENSE` exists and matches standard MIT terms.
 * `pyproject.toml` contains valid PEP 621 metadata with `[project.optional-dependencies] dev`.
-* `git grep -i "qusetions"` returns zero unintended hits across codebase and documentation.
+* Documentation references use the canonical question-bank filename consistently.
 * `output/` runtime test/profile files are ignored by git; `output/output_generation_prompt.md` remains tracked.
 
 ### Stage 2 — Asset Relocation & `importlib.resources` Resolution

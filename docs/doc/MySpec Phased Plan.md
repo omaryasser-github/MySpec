@@ -54,15 +54,12 @@ Also add license \= "MIT" in pyproject.toml (step 4 touches the same file). On G
 >   `git push origin refactor :refactore     # push new name, delete old`  
 >   `git push origin --delete dev            # only AFTER dev is merged (step 1)`  
 >   `git branch -d merge-dev`  
-> * Rename the file with "Qusetions" in its name:  
->   `git mv docs/phases/phase-02-Qusetions-Matrix-Arch.md docs/phases/phase-02-questions-matrix-arch.md`  
->   `# then fix every reference to the old name:`  
->   `grep -rn "Qusetions" .`  
+> * The phase filename is now `docs/phases/phase-02-questions-matrix-arch.md`; keep references pointed at this canonical name.
 > * Do NOT rewrite old commit messages (git rebase plus force push). History rewriting on a public repo is risky and not worth it. From now on, write clear messages like "Fix question bank path lookup". Optional: add a short CONTRIBUTING note on commit style.  
 > * Check output/ folder: if it holds generated personal files, add it to .gitignore and remove it from git with git rm \-r \--cached output.  
 > * Set the repo About text and topics on GitHub (topics: mcp, ai, llm, python, personal-profile).
 
-**Done when:** grep \-rni "qusetions\\\|refactore" . returns nothing and git branch \-a shows only branches you want.
+**Done when:** documentation references use the canonical question-bank filename and Git shows only branches that are still needed.
 
 # **Phase 2: Make it solid**
 

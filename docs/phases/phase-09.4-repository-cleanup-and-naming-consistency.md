@@ -10,7 +10,7 @@ Standardize file taxonomy and eliminate shell hazards, typographical errors, and
 
 * **Issue G (Naming Conventions & Shell Hazards):**
   1. Reserved shell characters (`&`) in filenames: `03-knowledge-&-skill.md`, `04-tools-&-workflow.md`, `06-gools-&-priorities.md`.
-  2. Typos in filenames and regexes: `gools` instead of `goals`, `phase-02-Qusetions...` instead of `phase-02-questions...`.
+  2. Typos in filenames and regexes: `gools` instead of `goals`, and the former misspelling in the phase-02 filename (now `phase-02-questions-matrix-arch.md`).
   3. Casing inconsistencies: `05-Decision-make.md` (uppercase `D`, verb form) vs lower kebab-case.
   4. Outdated cross-references across `prompts/master-interview.md`, `docs/how-it-works.md`, and phase documents.
 
@@ -35,7 +35,7 @@ Standardize file taxonomy and eliminate shell hazards, typographical errors, and
 ### Task 2: Standardize Documentation Filenames
 * Rename inconsistent phase files:
   * `Phase-01-Project-Foundation.md` $\rightarrow$ `phase-01-project-foundation.md`
-  * `phase-02-Qusetions-Matrix-Arch.md` $\rightarrow$ `phase-02-questions-matrix-arch.md`
+  * The former phase-02 filename is now `phase-02-questions-matrix-arch.md`.
 
 ### Task 3: Update Global References Across Code & Prompts
 * Update `master-interview.md` (lines 140–152) to point to the corrected filenames and remove the hardcoded `gools` typo pattern.
