@@ -1,88 +1,89 @@
-# 🎯 MySpec
+# MySpec
 
 [![CI](https://github.com/omaryasser-github/MySpec/actions/workflows/ci.yml/badge.svg)](https://github.com/omaryasser-github/MySpec/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**MySpec in your AI to your exact skill level.**
+**Give your AI useful context about how you work and what you know.**
 
-MySpec turns your AI into a personalized technical partner. Using 50 interactive questions, it builds a precise profile of your tech stack and learning style to give you custom 60-minute onboarding plans, gap analyses for new projects, and seamless local context. Stop repeating yourself to your AI.
+MySpec is a local MCP server that conducts a structured, bilingual interview, saves your profile on your machine, and makes that context available to MCP-compatible AI hosts. It can also provide project gap-analysis context and time-boxed onboarding plans.
 
----
+## Quick start: local MCP server
 
-## 💡 The Problem
+### Requirements
 
-Every time you start a new chat or a new project, your AI resets. You have to explain who you are, what you know, and how you code. If you don't, you get generic, beginner-level tutorials that waste your time.
+* Python 3.10 or newer.
+* An MCP host that supports local stdio servers, such as Cursor, Claude Desktop, or Windsurf.
 
-## 🚀 The Solution
+### Install
 
-**MySpec** fixes this by establishing your ultimate "AI Spec." Through a carefully designed, fatigue-free interview process, MySpec learns your exact identity, skills, and preferences, outputting a single, highly optimized context file.
+From the repository root, create a virtual environment and install the server:
 
-Whenever you start a new project, your AI already knows what you know—and exactly what you need to learn.
+```powershell
+cd mcp-server
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -e .
+```
 
----
+On macOS or Linux, activate with `source .venv/bin/activate` instead.
 
-## ✨ Features
+### Connect your MCP host
 
-* 🧠 **Zero-Fatigue Interview:** 50 curated questions across 7 categories, asked just *two at a time* using advanced state-machine prompting.
-* ⚡ **Single-File Context (`profile.md`):** Your entire persona is compiled into one dense file. This prevents the LLM "lost in the middle" effect and ensures lightning-fast retrieval.
-* 🌍 **Bilingual Support:** Native prompt templates in English and Modern Standard Arabic (MSA).
-* ⏱️ **60-Minute Onboarding:** Bring a new project idea to your "Dialed-In" AI, and it will perform a gap analysis, telling you exactly what to leverage and what new skills to learn in your first hour.
-* 🔌 **Local MCP Server:** Run a read-only stdio server that supplies your local profile to existing MCP hosts such as Cursor, Claude Desktop, and Windsurf. The server exposes no network transport and makes no network calls.
+Add a server entry to your host's MCP configuration. Replace the example paths with absolute paths on your machine:
 
----
+```json
+{
+  "mcpServers": {
+    "myspec-local": {
+      "command": "C:/path/to/MySpec/mcp-server/.venv/Scripts/myspec-mcp-server.exe",
+      "args": ["--profile", "C:/Users/your-name/.myspec/profile.json"],
+      "env": {
+        "MYSPEC_LANG": "en"
+      }
+    }
+  }
+}
+```
 
-## 🏗️ System Architecture & Workflow
+On macOS or Linux, use `.../mcp-server/.venv/bin/myspec-mcp-server` as the command. The `--profile` argument is optional; by default, MySpec uses `~/.myspec/profile.json`. Restart or refresh your MCP host after saving its configuration.
 
-### 1. System Architecture Overview
+### Run your interview
 
-<img src="https://mermaid.ink/svg/eyJjb2RlIjogImZsb3djaGFydCBURFxuICAgIFByb21wdFtcIm1hc3Rlci1pbnRlcnZpZXcubWQgLSA1MCBRdWVzdGlvbnNcIl1cbiAgICBXZWJMTE1bXCJXZWIgTExNIC0gQ2hhdEdQVCAvIENsYXVkZSAvIEdlbWluaVwiXVxuICAgIFByb2ZpbGVbKFwiTG9jYWwgUHJvZmlsZSAtIHByb2ZpbGUuanNvbiBvciBwcm9maWxlLm1kXCIpXVxuICAgIE1DUFtcIk15U3BlYyBMb2NhbCBNQ1AgU2VydmVyIC0gc3RkaW8sIHJlYWQtb25seVwiXVxuICAgIElERVtcIkFJIEhvc3QgLSBDdXJzb3IgLyBDbGF1ZGUgRGVza3RvcCAvIFdpbmRzdXJmXCJdXG4gICAgVXBkYXRlW1wicHJvZmlsZV91cGRhdGUubWQgLSBTZW1WZXIgU2tpbGwgRXZvbHV0aW9uXCJdXG5cbiAgICBQcm9tcHQgLS0-fFJ1biBJbnRlcnZpZXd8IFdlYkxMTVxuICAgIFdlYkxMTSAtLT58U2F2ZSBQcm9maWxlfCBQcm9maWxlXG4gICAgUHJvZmlsZSAtLT58QXV0by1EaXNjb3ZlcmVkfCBNQ1BcbiAgICBNQ1AgLS0-fFByb3ZpZGUgQ29udGV4dHwgSURFXG4gICAgSURFIC0tPnxRdWVyeSBDb250ZXh0fCBNQ1BcbiAgICBJREUgLS4tPnxQcm9qZWN0IEV2aWRlbmNlfCBVcGRhdGVcbiAgICBVcGRhdGUgLS4tPnxBcHByb3ZlZCBVcGRhdGVzfCBQcm9maWxlXG4iLCAibWVybWFpZCI6IHsidGhlbWUiOiAiZGVmYXVsdCJ9fQ==" alt="System Architecture Overview" width="350" />
+Ask your AI host to start the MySpec interview. The host uses the server tools to present 50 questions in pairs, collect your answers, and save the resulting profile locally. Choose English or Modern Standard Arabic. The interview tools validate submitted question IDs and answers; the host carries the accumulated answers between tool calls.
 
-### 2. End-to-End System Sequence
+The saved profile is available to the host through MySpec's profile resources. You can also ask the host to use it for project gap analysis or an onboarding plan.
 
-![End-to-End System Sequence](https://mermaid.ink/svg/eyJjb2RlIjogInNlcXVlbmNlRGlhZ3JhbVxuICAgIGF1dG9udW1iZXJcbiAgICBhY3RvciBEZXYgYXMgRGV2ZWxvcGVyXG4gICAgcGFydGljaXBhbnQgV2ViQUkgYXMgV2ViIExMTVxuICAgIHBhcnRpY2lwYW50IERpc2sgYXMgTG9jYWwgU3RvcmFnZVxuICAgIHBhcnRpY2lwYW50IEhvc3QgYXMgQUkgSG9zdFxuICAgIHBhcnRpY2lwYW50IE1DUCBhcyBMb2NhbCBNQ1AgU2VydmVyXG5cbiAgICBOb3RlIG92ZXIgRGV2LFdlYkFJOiAxLiBEaXNjb3ZlcnkgSW50ZXJ2aWV3XG4gICAgRGV2LT4-V2ViQUk6IFJ1biBtYXN0ZXItaW50ZXJ2aWV3Lm1kXG4gICAgV2ViQUktPj5EZXY6IDI1IGludGVydmlldyBwYWlycyBpbiBFTiBvciBNU0FcbiAgICBEZXYtPj5XZWJBSTogUHJvdmlkZSBhbnN3ZXJzXG4gICAgV2ViQUktPj5EZXY6IEVtaXQgcHJvZmlsZS5qc29uIG9yIHByb2ZpbGUubWRcbiAgICBEZXYtPj5EaXNrOiBTYXZlIHRvIGxvY2FsIHByb2ZpbGUgc3RvcmFnZVxuXG4gICAgTm90ZSBvdmVyIEhvc3QsTUNQOiAyLiBMb2NhbCBBSSBDb25uZWN0aW9uXG4gICAgSG9zdC0-Pk1DUDogU3RhcnQgTUNQIHNlcnZlciBvdmVyIHN0ZGlvXG4gICAgTUNQLT4-RGlzazogUmVhZCBsb2NhbCBwcm9maWxlXG4gICAgTUNQLS0-Pkhvc3Q6IFByb3ZpZGUgc2tpbGxzLCBwcmVmZXJlbmNlcywgYW5kIHN1bW1hcnlcblxuICAgIE5vdGUgb3ZlciBEZXYsSG9zdDogMy4gUHJvamVjdCBPbmJvYXJkaW5nXG4gICAgRGV2LT4-SG9zdDogU3VibWl0IHByb2plY3QgYnJpZWZcbiAgICBIb3N0LT4-TUNQOiBSZXF1ZXN0IGdhcCBhbmFseXNpc1xuICAgIE1DUC0tPj5Ib3N0OiBSZXR1cm4gbWF0Y2hpbmcgc2tpbGxzIGFuZCBnYXBzXG4gICAgSG9zdC0-PkRldjogRGVsaXZlciB0YWlsb3JlZCA2MC1taW51dGUgcGxhblxuXG4gICAgTm90ZSBvdmVyIERldixEaXNrOiA0LiBQb3N0LVByb2plY3QgVXBkYXRlXG4gICAgRGV2LT4-SG9zdDogU3VibWl0IGNvbXBsZXRlZCBwcm9qZWN0IGRlbGl2ZXJhYmxlc1xuICAgIEhvc3QtPj5EZXY6IEdlbmVyYXRlIHByb2ZpbGUgZGVsdGFcbiAgICBEZXYtPj5EaXNrOiBTYXZlIGFwcHJvdmVkIHNraWxsIHVwZGF0ZXNcbiIsICJtZXJtYWlkIjogeyJ0aGVtZSI6ICJkZWZhdWx0In19)
+## What MySpec provides
 
----
+The local MCP server exposes:
 
-## 🛠️ How It Works
+* **Interview tools:** `start_interview`, `advance_interview`, and `finalize_interview`.
+* **Profile resources:** summary, skills, preferences, and full profile views.
+* **Project tools:** `get_gap_analysis` and `get_onboarding_plan`.
+* **Prompt templates:** `onboarding` and `gap_check`.
 
-1. **The Interview:** You copy our `master-interview` prompt into your favorite LLM (ChatGPT, Claude, Gemini).
-2. **The Chat:** The AI acts as a Technical Profiler, asking you targeted questions about your current skills, goals, and limitations.
-3. **The Output:** Once completed, the AI generates your personal `profile.md`.
-4. **The Execution:** Use your `profile.md` alongside the `prompts/project_onboarding.md` prompt whenever you start something new. Get instant, tailored guidance.
+MySpec runs over **stdio**. The MCP host starts the server as a local child process. The server does not expose an HTTP endpoint, listen on a port, make runtime network calls, or send profile data to a cloud service. Profile data is stored as canonical JSON at `~/.myspec/profile.json` unless you configure another `.json` path.
 
----
+For detailed setup, configuration precedence, legacy Markdown migration, and tool reference, see the [MCP server guide](mcp-server/README.md).
 
-### The complete guide
+## Manual prompt alternative
 
-See the complete guide in [`docs/how-it-works.md`](docs/how-it-works.md) and the implementation record in [`docs/phases/phase-07-how-it-works.md`](docs/phases/phase-07-how-it-works.md).
+You can run MySpec without an MCP host by using the prompts in [`prompts/`](prompts/):
 
-### Local MCP Server & Interactive Interview Tools
+1. Open [`prompts/master-interview-standalone.md`](prompts/master-interview-standalone.md) and use it as the system prompt in your preferred AI chat.
+2. Complete the interview and save the generated profile locally.
+3. Use [`prompts/project_onboarding.md`](prompts/project_onboarding.md) when you want help starting a project.
 
-Adds a local-only stdio MCP server for conducting the interactive interview and reading the MySpec profile directly inside MCP hosts (Cursor, Claude Desktop, Windsurf). See [`mcp-server/README.md`](mcp-server/README.md) for installation and host configuration.
+This standalone workflow is separate from the MCP server, which validates and writes canonical `profile.json` through its interview tools.
 
-**Interactive Interview Tools:**
-* `start_interview`: Initializes an interactive 25-turn Master Interview session (in English or Modern Standard Arabic) and delivers Question Pair 0 (Q01, Q02).
-* `advance_interview`: Records answers to the current question pair, performs strict validation against the canonical 50-question bank, and delivers the next pair.
-* `finalize_interview`: Validates all answers, compiles the developer persona, and atomically persists canonical `profile.json` to local disk.
-* `get_gap_analysis`: Compares project technology mentions with local profile evidence.
-* `get_onboarding_plan`: Creates a time-boxed 60-minute learning plan informed by the local profile.
+## Development
 
-## ⚡ Quick Start
+The MCP server package and its tests are in [`mcp-server/`](mcp-server/). To install development dependencies and run its test suite:
 
-Ready to lock in your AI context?
+```powershell
+cd mcp-server
+python -m pip install -e ".[dev]"
+python -m pytest -v
+```
 
-1. Navigate to the `prompts/` directory and open `master-interview.md` (Choose your preferred language).
-2. Copy the entire prompt text.
-3. Paste it into a new chat with your preferred AI model.
-4. Answer the questions as they come.
-5. Save the final output to `~/.myspec/profile.md` (or `~/.myspec/profile.json`).
-
-> **Pro Tip:** Keep your profile file handy in `~/.myspec/`! You can paste it into ChatGPT's Custom Instructions, Claude's Project Knowledge, or let the local MCP server discover it automatically.
-
----
-
-## 🤝 Contributing
-
-MySpec is an open-source movement to make AI interactions more human and tailored. We welcome contributions, whether it's refining the prompts, adding new language translations, or improving the local MCP server!
-
----
+See the [project phase documents](docs/phases/) for the development roadmap and implementation history. MySpec is released under the [MIT License](LICENSE).
